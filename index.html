@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17152d">
+  <meta name="description" content="Studio de création d'affiches pour les églises.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Church Creative Studio — Prototype</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div><strong>CHURCH CREATIVE STUDIO</strong><small>Le studio de communication de votre église</small></div>
+    <span class="prototype">PROTOTYPE</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">VOTRE COMMUNICATION, SIMPLIFIÉE</p>
+      <h1>Créez une affiche<br><span>en quelques minutes.</span></h1>
+      <p>Renseignez les informations de votre activité, ajoutez vos photos et choisissez un style. Votre visuel est généré automatiquement.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="posterForm" class="panel">
+        <div class="section-heading"><span>01</span><div><h2>Informations de l'activité</h2><p>Les informations qui apparaîtront sur votre affiche.</p></div></div>
+        <label>Nom de l'église<input id="church" required placeholder="Ex. Église La Grâce Divine"></label>
+        <label>Type d'activité
+          <select id="category">
+            <option>Culte dominical</option><option>Prédication</option><option>Veillée de prière</option>
+            <option>Campagne d'évangélisation</option><option>Séminaire</option><option>Conférence</option>
+            <option>Convention</option><option>Retraite spirituelle</option><option>Anniversaire</option><option>Autre programme</option>
+          </select>
+        </label>
+        <label>Thème ou titre<input id="theme" required placeholder="Ex. La puissance de la foi"></label>
+        <div class="two-cols">
+          <label>Date<input id="date" type="date" required></label>
+          <label>Heure<input id="time" type="time" value="09:00"></label>
+        </div>
+        <label>Prédicateur / Invité<input id="preacher" placeholder="Ex. Pasteur Jean Dupont"></label>
+        <label>Lieu<input id="place" placeholder="Ex. Bohicon, quartier ..."></label>
+        <label>Informations complémentaires<textarea id="extra" rows="2" placeholder="Entrée libre • Contact : ..."></textarea></label>
+        <div class="section-heading photo-heading"><span>02</span><div><h2>Photos</h2><p>Ajoutez une photo du prédicateur ou de l'événement.</p></div></div>
+        <label class="upload">
+          <input id="photos" type="file" accept="image/*" multiple>
+          <span class="upload-icon">＋</span><strong>Ajouter des photos</strong><small>JPG ou PNG • Sélection depuis votre téléphone</small>
+        </label>
+        <div id="photoNames" class="photo-names">Aucune photo sélectionnée.</div>
+        <div class="section-heading photo-heading"><span>03</span><div><h2>Style graphique</h2><p>Choisissez une direction artistique.</p></div></div>
+        <div class="styles">
+          <label class="style-option"><input type="radio" name="style" value="royal" checked><span class="swatch royal"></span><b>Royal</b><small>Violet & or</small></label>
+          <label class="style-option"><input type="radio" name="style" value="light"><span class="swatch light"></span><b>Épuré</b><small>Clair & élégant</small></label>
+          <label class="style-option"><input type="radio" name="style" value="night"><span class="swatch night"></span><b>Impact</b><small>Bleu nuit & cuivre</small></label>
+        </div>
+        <button class="primary" type="submit">Générer mon affiche <span>→</span></button>
+        <p class="notice">Prototype : les visuels sont composés automatiquement à partir de modèles graphiques. La génération par IA sera intégrée dans une prochaine étape.</p>
+      </form>
+
+      <section class="preview-panel">
+        <div class="preview-head"><div><p class="eyebrow">APERÇU EN DIRECT</p><h2>Votre affiche</h2></div><span class="format-tag">PORTRAIT 4:5</span></div>
+        <div class="canvas-wrap"><canvas id="poster" width="1080" height="1350" aria-label="Aperçu de l'affiche générée"></canvas></div>
+        <div class="preview-actions">
+          <button id="download" class="secondary" type="button">↓ Télécharger l'affiche</button>
+          <button id="regenerate" class="ghost" type="button">Actualiser l'aperçu</button>
+        </div>
+        <p class="preview-tip">Conseil : vérifiez soigneusement la date, l'heure et les coordonnées avant de partager votre affiche.</p>
+      </section>
+    </section>
+  </main>
+  <footer>CHURCH CREATIVE STUDIO · Prototype de travail · La marque définitive reste à choisir.</footer>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>

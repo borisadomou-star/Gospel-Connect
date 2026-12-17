@@ -1,0 +1,10 @@
+{
+  "name": "Church Creative Studio",
+  "short_name": "Church Studio",
+  "description": "Studio de création d'affiches pour les églises",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fa",
+  "theme_color": "#17152d",
+  "icons": []
+}
