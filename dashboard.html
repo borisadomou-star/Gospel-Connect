@@ -1,282 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b50">
-  <title>Gospel Connect | Tableau de bord</title>
+  <title>Tableau de bord - Gospel Connect</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
+      padding: 20px;
       font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #172b46;
+      background: #f4f6fa;
+      color: #222;
     }
 
     header {
-      background: #102b50;
+      background: #243b70;
       color: white;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 22px;
+      border-radius: 14px;
+      margin-bottom: 22px;
     }
 
     header h1 {
-      font-size: 21px;
-      margin: 0;
+      margin: 0 0 8px;
     }
 
-    header button {
-      border: 1px solid #ffffff70;
-      background: transparent;
-      color: white;
-      padding: 9px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    main {
-      width: 100%;
-      max-width: 1000px;
+    .container {
+      max-width: 850px;
       margin: auto;
-      padding: 22px 16px 40px;
-    }
-
-    .welcome {
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 14px #142c4610;
-    }
-
-    .welcome small {
-      color: #176b65;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .welcome h2 {
-      margin: 10px 0;
-      font-size: 25px;
-    }
-
-    .welcome p {
-      color: #68778a;
-      line-height: 1.5;
-      margin-bottom: 0;
-    }
-
-    .section-title {
-      margin: 25px 0 14px;
-      font-size: 19px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
     }
 
-    .module {
+    .card {
+      display: block;
       background: white;
-      border-radius: 14px;
-      padding: 19px 15px;
-      min-height: 145px;
-      box-shadow: 0 3px 14px #142c4610;
-    }
-
-    .module .symbol {
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .module h3 {
-      font-size: 16px;
-      margin: 0 0 7px;
-    }
-
-    .module p {
-      color: #68778a;
-      font-size: 13px;
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    .module a {
-      display: inline-block;
-      margin-top: 13px;
-      color: #176b65;
-      font-size: 13px;
-      font-weight: bold;
+      padding: 22px;
+      border-radius: 12px;
       text-decoration: none;
+      color: #243b70;
+      border: 1px solid #e1e5ed;
     }
 
-    .coming {
-      display: inline-block;
-      margin-top: 13px;
-      color: #78869a;
-      font-size: 12px;
-      background: #eef2f6;
-      padding: 5px 8px;
-      border-radius: 20px;
+    .card h3 {
+      margin-top: 0;
     }
 
-    #status {
-      text-align: center;
-      padding: 50px 15px;
-      color: #68778a;
+    .card p {
+      color: #666;
+      margin-bottom: 0;
     }
 
-    footer {
-      text-align: center;
-      color: #8793a3;
-      font-size: 12px;
-      padding: 25px 10px;
+    .card:hover {
+      border-color: #243b70;
     }
 
-    @media (min-width: 650px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
+    .profil {
+      border: 2px solid #243b70;
+    }
+
+    button {
+      background: #b32626;
+      color: white;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin: 20px 0;
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <h1>✦ Gospel Connect</h1>
-  <button id="logoutBtn">Déconnexion</button>
-</header>
+  <div class="container">
 
-<main>
+    <header>
+      <h1>Gospel Connect</h1>
+      <p>Bienvenue dans votre espace d'église.</p>
+      <h2 id="nomEglise">Chargement...</h2>
+    </header>
 
-  <div id="status">Chargement de votre espace...</div>
+    <h2>Votre espace de gestion</h2>
 
-  <div id="dashboard" hidden>
+    <div id="message">Vérification de votre compte...</div>
 
-    <section class="welcome">
-      <small>Votre espace privé</small>
-      <h2 id="churchName">Bienvenue</h2>
-      <p>
-        Retrouvez vos outils numériques pour organiser
-        et valoriser les activités de votre église.
-      </p>
-    </section>
+    <div class="grid" id="modules" style="display:none;">
 
-    <h2 class="section-title">Mes outils</h2>
+      <a class="card" href="./index.html">
+        <h3>🎨 Studio d'affiches</h3>
+        <p>Créez des affiches professionnelles pour vos événements.</p>
+      </a>
 
-    <div class="grid">
+      <a class="card profil" href="./profil.html">
+        <h3>🏛️ Profil de mon église</h3>
+        <p>Modifiez le nom, le logo, les contacts et les informations de votre église.</p>
+      </a>
 
-      <section class="module">
-        <div class="symbol">🎨</div>
-        <h3>Studio d'affiches</h3>
-        <p>Créez des affiches pour vos cultes et événements.</p>
-        <a href="./index.html">Ouvrir le studio →</a>
-      </section>
+      <div class="card">
+        <h3>📅 Événements</h3>
+        <p>Gestion des programmes et activités de l'église. Bientôt disponible.</p>
+      </div>
 
-      <section class="module">
-        <div class="symbol">📅</div>
-        <h3>Événements</h3>
-        <p>Préparez et organisez les activités de votre église.</p>
-        <span class="coming">Bientôt disponible</span>
-      </section>
+      <div class="card">
+        <h3>📷 Bibliothèque médias</h3>
+        <p>Retrouvez vos images et ressources. Bientôt disponible.</p>
+      </div>
 
-      <section class="module">
-        <div class="symbol">🖼️</div>
-        <h3>Médiathèque</h3>
-        <p>Centralisez vos photos et vos créations.</p>
-        <span class="coming">Bientôt disponible</span>
-      </section>
+      <div class="card">
+        <h3>👥 Équipe</h3>
+        <p>Gestion des responsables et collaborateurs. Bientôt disponible.</p>
+      </div>
 
-      <section class="module">
-        <div class="symbol">👥</div>
-        <h3>Mon équipe</h3>
-        <p>Préparez la gestion des collaborateurs de votre église.</p>
-        <span class="coming">Bientôt disponible</span>
-      </section>
-
-      <section class="module">
-        <div class="symbol">⚙️</div>
-        <h3>Paramètres de l'église</h3>
-        <p>Les informations et l'identité de votre église.</p>
-        <span class="coming">Bientôt disponible</span>
-      </section>
+      <div class="card">
+        <h3>⚙️ Paramètres</h3>
+        <p>Paramètres de votre espace d'église. Bientôt disponible.</p>
+      </div>
 
     </div>
+
+    <button id="deconnexion" style="display:none;">
+      Se déconnecter
+    </button>
+
   </div>
 
-</main>
+  <script type="module">
+    import { auth, db } from "./firebase.js";
 
-<footer>
-  Gospel Connect © 2026 — Le numérique au service des églises
-</footer>
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-<script type="module">
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-import { auth, db } from "./firebase.js";
+    const message = document.getElementById("message");
+    const nomEglise = document.getElementById("nomEglise");
+    const modules = document.getElementById("modules");
+    const boutonDeconnexion = document.getElementById("deconnexion");
 
-import {
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    onAuthStateChanged(auth, async (user) => {
 
-import {
-  doc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+      if (!user) {
+        window.location.href = "./connexion.html";
+        return;
+      }
 
-const status = document.getElementById("status");
-const dashboard = document.getElementById("dashboard");
-const churchName = document.getElementById("churchName");
-const logoutBtn = document.getElementById("logoutBtn");
+      try {
+        const reference = doc(db, "churches", user.uid);
+        const resultat = await getDoc(reference);
 
-onAuthStateChanged(auth, async (user) => {
+        if (!resultat.exists()) {
+          message.textContent = "Aucun espace d'église n'est associé à ce compte.";
+          return;
+        }
 
-  if (!user) {
-    window.location.replace("./connexion.html");
-    return;
-  }
+        const donnees = resultat.data();
 
-  try {
-    const churchRef = doc(db, "churches", user.uid);
-    const churchSnapshot = await getDoc(churchRef);
+        nomEglise.textContent = donnees.name || "Mon église";
 
-    if (!churchSnapshot.exists()) {
-      status.textContent =
-        "Aucun espace d'église n'est associé à ce compte. Contactez l'administrateur.";
-      return;
-    }
+        message.textContent = "Votre espace est prêt.";
+        modules.style.display = "grid";
+        boutonDeconnexion.style.display = "inline-block";
 
-    const church = churchSnapshot.data();
+      } catch (erreur) {
+        message.textContent = "Impossible de charger votre espace. Vérifiez votre connexion.";
+        console.error(erreur);
+      }
+    });
 
-    churchName.textContent =
-      "Bienvenue, " + (church.name || "votre église");
-
-    status.hidden = true;
-    dashboard.hidden = false;
-
-  } catch (error) {
-    status.textContent =
-      "Impossible de charger votre espace. Vérifiez votre connexion Internet.";
-    console.error(error);
-  }
-});
-
-logoutBtn.addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    window.location.replace("./connexion.html");
-  } catch (error) {
-    alert("La déconnexion a échoué. Veuillez réessayer.");
-  }
-});
-
-</script>
+    boutonDeconnexion.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        window.location.href = "./connexion.html";
+      } catch (erreur) {
+        message.textContent = "Erreur lors de la déconnexion.";
+      }
+    });
+  </script>
 
 </body>
 </html>
