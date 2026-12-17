@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Événements - Gospel Connect</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #222;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+header {
+  background: #243b70;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+label {
+  display: block;
+  margin-top: 13px;
+  font-weight: bold;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+textarea { min-height: 85px; }
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.submit {
+  width: 100%;
+  margin-top: 20px;
+  background: #243b70;
+  color: white;
+  font-size: 16px;
+}
+.event {
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  padding: 15px;
+  margin-top: 12px;
+}
+.event h3 { color: #243b70; }
+.delete {
+  background: #b32626;
+  color: white;
+  margin-top: 10px;
+}
+.back { color: white; }
+#message { margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>📅 Gestion des événements</h1>
+  <p>Organisez les programmes de votre église.</p>
+  <a class="back" href="./dashboard.html">← Tableau de bord</a>
+</header>
+
+<div class="card">
+  <h2>Créer un événement</h2>
+
+  <form id="eventForm">
+
+    <label>Type d'événement</label>
+    <select id="type" required>
+      <option value="">Choisir</option>
+      <option>Culte spécial</option>
+      <option>Veillée de prière</option>
+      <option>Convention</option>
+      <option>Séminaire</option>
+      <option>Conférence</option>
+      <option>Évangélisation</option>
+      <option>Retraite spirituelle</option>
+      <option>Autre</option>
+    </select>
+
+    <label>Thème ou titre</label>
+    <input id="titre" required placeholder="Ex : Une génération consacrée">
+
+    <label>Date</label>
+    <input id="date" type="date" required>
+
+    <label>Heure</label>
+    <input id="heure" type="time">
+
+    <label>Prédicateur ou invité</label>
+    <input id="invite" placeholder="Nom du prédicateur">
+
+    <label>Lieu</label>
+    <input id="lieu" placeholder="Lieu de l'événement">
+
+    <label>Description et informations complémentaires</label>
+    <textarea id="description"></textarea>
+
+    <button class="submit" type="submit">Enregistrer l'événement</button>
+  </form>
+
+  <p id="message"></p>
+</div>
+
+<div class="card">
+  <h2>Mes événements</h2>
+  <div id="liste">Chargement...</div>
+</div>
+
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const formulaire = document.getElementById("eventForm");
+const message = document.getElementById("message");
+const liste = document.getElementById("liste");
+
+let utilisateur = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "./connexion.html";
+    return;
+  }
+
+  utilisateur = user;
+  await chargerEvenements();
+});
+
+async function chargerEvenements() {
+  liste.textContent = "Chargement des événements...";
+
+  try {
+    const reference = collection(
+      db, "churches", utilisateur.uid, "evenements"
+    );
+
+    const requete = query(reference, orderBy("date", "asc"));
+    const resultat = await getDocs(requete);
+
+    liste.innerHTML = "";
+
+    if (resultat.empty) {
+      liste.textContent = "Aucun événement enregistré pour le moment.";
+      return;
+    }
+
+    resultat.forEach((element) => {
+      const evenement = element.data();
+
+      const bloc = document.createElement("div");
+      bloc.className = "event";
+
+      const titre = document.createElement("h3");
+      titre.textContent = evenement.titre || "";
+
+      const details = document.createElement("p");
+      details.textContent =
+        evenement.type + " | " + evenement.date +
+        (evenement.heure ? " à " + evenement.heure : "");
+
+      const invite = document.createElement("p");
+      invite.textContent = "Invité : " + (evenement.invite || "Non précisé");
+
+      const lieu = document.createElement("p");
+      lieu.textContent = "Lieu : " + (evenement.lieu || "Non précisé");
+
+      const description = document.createElement("p");
+      description.textContent = evenement.description || "";
+
+      const bouton = document.createElement("button");
+      bouton.className = "delete";
+      bouton.textContent = "Supprimer";
+
+      bouton.addEventListener("click", async () => {
+        if (!confirm("Voulez-vous vraiment supprimer cet événement ?")) return;
+
+        try {
+          await deleteDoc(doc(
+            db, "churches", utilisateur.uid,
+            "evenements", element.id
+          ));
+          await chargerEvenements();
+        } catch (erreur) {
+          alert("Impossible de supprimer cet événement.");
+        }
+      });
+
+      bloc.append(titre, details, invite, lieu, description, bouton);
+      liste.appendChild(bloc);
+    });
+
+  } catch (erreur) {
+    liste.textContent = "Erreur de chargement des événements : " + erreur.message;
+  }
+}
+
+formulaire.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!utilisateur) return;
+
+  const donnees = {
+    type: document.getElementById("type").value,
+    titre: document.getElementById("titre").value.trim(),
+    date: document.getElementById("date").value,
+    heure: document.getElementById("heure").value,
+    invite: document.getElementById("invite").value.trim(),
+    lieu: document.getElementById("lieu").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    await addDoc(
+      collection(db, "churches", utilisateur.uid, "evenements"),
+      donnees
+    );
+
+    message.textContent = "Événement enregistré avec succès !";
+    message.style.color = "green";
+    formulaire.reset();
+
+    await chargerEvenements();
+
+  } catch (erreur) {
+    message.textContent = "Erreur : " + erreur.message;
+    message.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>
