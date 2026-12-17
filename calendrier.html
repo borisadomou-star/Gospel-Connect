@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier - Gospel Connect</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #222;
+}
+.container { max-width: 850px; margin: auto; }
+header {
+  background: #243b70;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+header a { color: white; }
+.card {
+  background: white;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #243b70;
+  color: white;
+  cursor: pointer;
+}
+#mois { text-transform: capitalize; text-align: center; }
+.calendrier {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 18px;
+}
+.jour-semaine {
+  text-align: center;
+  font-weight: bold;
+  padding: 8px 2px;
+  font-size: 13px;
+}
+.case {
+  min-height: 75px;
+  border: 1px solid #e0e3eb;
+  border-radius: 7px;
+  padding: 6px;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  color: #222;
+}
+.case.vide { background: #f7f8fa; cursor: default; }
+.case.aujourdhui { border: 2px solid #243b70; }
+.case.selectionnee { background: #e5edff; border: 2px solid #243b70; }
+.numero { font-weight: bold; }
+.point {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: #16834b;
+  border-radius: 50%;
+  margin-top: 8px;
+}
+.evenement {
+  border-left: 4px solid #16834b;
+  background: #f4f7fb;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+.evenement h3 { margin: 0 0 8px; color: #243b70; }
+#message { margin-top: 12px; }
+@media(max-width: 450px) {
+  body { padding: 9px; }
+  .case { min-height: 55px; padding: 4px; font-size: 12px; }
+  .jour-semaine { font-size: 11px; }
+  button { padding: 9px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>📅 Calendrier de l'église</h1>
+  <p>Retrouvez tous vos programmes et activités.</p>
+  <a href="./dashboard.html">← Retour au tableau de bord</a>
+</header>
+
+<div class="card">
+  <div class="navigation">
+    <button id="precedent">←</button>
+    <h2 id="mois"></h2>
+    <button id="suivant">→</button>
+  </div>
+
+  <div class="calendrier" id="calendrier"></div>
+  <p><span style="color:#16834b">●</span> Événement programmé</p>
+  <p id="message"></p>
+</div>
+
+<div class="card">
+  <h2 id="titreJour">Événements du jour</h2>
+  <div id="evenementsJour">Chargement...</div>
+</div>
+
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  collection,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const calendrier = document.getElementById("calendrier");
+const moisTitre = document.getElementById("mois");
+const listeJour = document.getElementById("evenementsJour");
+const titreJour = document.getElementById("titreJour");
+const message = document.getElementById("message");
+
+const nomsMois = [
+  "janvier", "février", "mars", "avril",
+  "mai", "juin", "juillet", "août",
+  "septembre", "octobre", "novembre", "décembre"
+];
+
+const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+
+const aujourdHui = new Date();
+let annee = aujourdHui.getFullYear();
+let mois = aujourdHui.getMonth();
+let dateSelectionnee = formatDate(aujourdHui);
+let evenements = [];
+let utilisateur = null;
+
+function formatDate(date) {
+  const a = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const j = String(date.getDate()).padStart(2, "0");
+  return `${a}-${m}-${j}`;
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "./connexion.html";
+    return;
+  }
+
+  utilisateur = user;
+  await chargerEvenements();
+});
+
+async function chargerEvenements() {
+  listeJour.textContent = "Chargement des événements...";
+
+  try {
+    const reference = collection(
+      db, "churches", utilisateur.uid, "evenements"
+    );
+
+    const requete = query(reference, orderBy("date", "asc"));
+    const resultat = await getDocs(requete);
+
+    evenements = resultat.docs.map(element => ({
+      id: element.id,
+      ...element.data()
+    }));
+
+    afficherCalendrier();
+    afficherEvenementsJour();
+
+  } catch (erreur) {
+    listeJour.textContent = "Erreur : " + erreur.message;
+  }
+}
+
+function afficherCalendrier() {
+  calendrier.innerHTML = "";
+
+  moisTitre.textContent = `${nomsMois[mois]} ${annee}`;
+
+  jours.forEach(jour => {
+    const entete = document.createElement("div");
+    entete.className = "jour-semaine";
+    entete.textContent = jour;
+    calendrier.appendChild(entete);
+  });
+
+  const premierJour = new Date(annee, mois, 1);
+  let decalage = (premierJour.getDay() + 6) % 7;
+  const nombreJours = new Date(annee, mois + 1, 0).getDate();
+
+  for (let i = 0; i < decalage; i++) {
+    const vide = document.createElement("div");
+    vide.className = "case vide";
+    calendrier.appendChild(vide);
+  }
+
+  for (let jour = 1; jour <= nombreJours; jour++) {
+    const date = `${annee}-${String(mois + 1).padStart(2, "0")}-${String(jour).padStart(2, "0")}`;
+
+    const bloc = document.createElement("button");
+    bloc.className = "case";
+    bloc.type = "button";
+
+    if (date === formatDate(aujourdHui)) {
+      bloc.classList.add("aujourdhui");
+    }
+
+    if (date === dateSelectionnee) {
+      bloc.classList.add("selectionnee");
+    }
+
+    const numero = document.createElement("span");
+    numero.className = "numero";
+    numero.textContent = jour;
+    bloc.appendChild(numero);
+
+    if (evenements.some(e => e.date === date)) {
+      const point = document.createElement("span");
+      point.className = "point";
+      bloc.appendChild(point);
+    }
+
+    bloc.addEventListener("click", () => {
+      dateSelectionnee = date;
+      afficherCalendrier();
+      afficherEvenementsJour();
+    });
+
+    calendrier.appendChild(bloc);
+  }
+}
+
+function afficherEvenementsJour() {
+  titreJour.textContent = "Événements du " + dateSelectionnee;
+  listeJour.innerHTML = "";
+
+  const duJour = evenements.filter(
+    evenement => evenement.date === dateSelectionnee
+  );
+
+  if (duJour.length === 0) {
+    listeJour.textContent = "Aucun événement prévu à cette date.";
+    return;
+  }
+
+  duJour.forEach(evenement => {
+    const bloc = document.createElement("div");
+    bloc.className = "evenement";
+
+    const titre = document.createElement("h3");
+    titre.textContent = evenement.titre || "Sans titre";
+
+    const type = document.createElement("p");
+    type.textContent = evenement.type || "";
+
+    const heure = document.createElement("p");
+    heure.textContent = evenement.heure
+      ? "Heure : " + evenement.heure
+      : "Heure non précisée";
+
+    const invite = document.createElement("p");
+    invite.textContent = "Invité : " + (evenement.invite || "Non précisé");
+
+    const lieu = document.createElement("p");
+    lieu.textContent = "Lieu : " + (evenement.lieu || "Non précisé");
+
+    bloc.append(titre, type, heure, invite, lieu);
+    listeJour.appendChild(bloc);
+  });
+}
+
+document.getElementById("precedent").addEventListener("click", () => {
+  mois--;
+  if (mois < 0) {
+    mois = 11;
+    annee--;
+  }
+  afficherCalendrier();
+});
+
+document.getElementById("suivant").addEventListener("click", () => {
+  mois++;
+  if (mois > 11) {
+    mois = 0;
+    annee++;
+  }
+  afficherCalendrier();
+});
+</script>
+
+</body>
+</html>
