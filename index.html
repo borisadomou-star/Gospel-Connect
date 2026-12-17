@@ -176,10 +176,10 @@
 
   <footer>GOSPEL CONNECT · Studio de création d'affiches</footer>
 
-  <!-- Générateur d'affiches existant -->
-  <script src="app.js"></script>
+  <!-- Générateur d'affiches -->
+  <script src="app.js?v=2"></script>
 
-  <!-- Liaison avec les événements Firebase -->
+  <!-- Liaison Firebase -->
   <script type="module">
     import { auth, db } from "./firebase.js";
 
@@ -223,7 +223,6 @@
       eventMessage.textContent = "Récupération de vos événements...";
 
       try {
-        // Récupérer le profil de l'église
         const profilRef = doc(db, "churches", user.uid);
         const profilSnap = await getDoc(profilRef);
 
@@ -232,11 +231,12 @@
 
           if (!champs.church.value.trim() && profil.name) {
             champs.church.value = profil.name;
-            champs.church.dispatchEvent(new Event("input", { bubbles: true }));
+            champs.church.dispatchEvent(
+              new Event("input", { bubbles: true })
+            );
           }
         }
 
-        // Récupérer les événements de cette église
         const reference = collection(
           db,
           "churches",
@@ -268,7 +268,6 @@
         evenements.forEach(evenement => {
           const option = document.createElement("option");
           option.value = evenement.id;
-
           option.textContent =
             (evenement.date || "Date non précisée") +
             " — " +
@@ -282,7 +281,6 @@
 
       } catch (erreur) {
         console.error("Erreur événements :", erreur);
-
         eventMessage.textContent =
           "Impossible de charger les événements. Vérifiez votre connexion.";
       } finally {
@@ -290,7 +288,6 @@
       }
     });
 
-    // Convertir le type d'événement si nécessaire
     function choisirCategorie(type) {
       const correspondances = {
         "Culte spécial": "Culte dominical",
@@ -315,7 +312,6 @@
       }
     }
 
-    // Remplir automatiquement les champs de l'affiche
     eventSelect.addEventListener("change", () => {
       const evenement = evenements.find(
         element => element.id === eventSelect.value
@@ -332,7 +328,6 @@
       champs.place.value = evenement.lieu || "";
       champs.extra.value = evenement.description || "";
 
-      // Actualiser l'aperçu du studio
       document.getElementById("posterForm").dispatchEvent(
         new Event("input", { bubbles: true })
       );
