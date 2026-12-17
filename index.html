@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -7,13 +8,16 @@
   <meta name="description" content="Studio de création d'affiches pour les églises.">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
-  <title>Church Creative Studio — Prototype</title>
+  <title>Gospel Connect — Studio d'affiches</title>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-mark">✦</div>
-    <div><strong>CHURCH CREATIVE STUDIO</strong><small>Le studio de communication de votre église</small></div>
-    <span class="prototype">PROTOTYPE</span>
+    <div>
+      <strong>CHURCH CREATIVE STUDIO</strong>
+      <small>Le studio de communication de votre église</small>
+    </div>
+    <span class="prototype">GOSPEL CONNECT</span>
   </header>
 
   <main class="layout">
@@ -25,54 +29,329 @@
 
     <section class="workspace">
       <form id="posterForm" class="panel">
-        <div class="section-heading"><span>01</span><div><h2>Informations de l'activité</h2><p>Les informations qui apparaîtront sur votre affiche.</p></div></div>
-        <label>Nom de l'église<input id="church" required placeholder="Ex. Église La Grâce Divine"></label>
-        <label>Type d'activité
+
+        <div class="section-heading">
+          <span>01</span>
+          <div>
+            <h2>Informations de l'activité</h2>
+            <p>Les informations qui apparaîtront sur votre affiche.</p>
+          </div>
+        </div>
+
+        <label>
+          Nom de l'église
+          <input id="church" required placeholder="Ex. Église La Grâce Divine">
+        </label>
+
+        <label>
+          Choisir un événement déjà enregistré
+          <select id="eventSelect">
+            <option value="">-- Sélectionner un événement --</option>
+          </select>
+          <small id="eventMessage">Chargement des événements...</small>
+        </label>
+
+        <label>
+          Type d'activité
           <select id="category">
-            <option>Culte dominical</option><option>Prédication</option><option>Veillée de prière</option>
-            <option>Campagne d'évangélisation</option><option>Séminaire</option><option>Conférence</option>
-            <option>Convention</option><option>Retraite spirituelle</option><option>Anniversaire</option><option>Autre programme</option>
+            <option>Culte dominical</option>
+            <option>Prédication</option>
+            <option>Veillée de prière</option>
+            <option>Campagne d'évangélisation</option>
+            <option>Séminaire</option>
+            <option>Conférence</option>
+            <option>Convention</option>
+            <option>Retraite spirituelle</option>
+            <option>Anniversaire</option>
+            <option>Autre programme</option>
           </select>
         </label>
-        <label>Thème ou titre<input id="theme" required placeholder="Ex. La puissance de la foi"></label>
+
+        <label>
+          Thème ou titre
+          <input id="theme" required placeholder="Ex. La puissance de la foi">
+        </label>
+
         <div class="two-cols">
           <label>Date<input id="date" type="date" required></label>
           <label>Heure<input id="time" type="time" value="09:00"></label>
         </div>
-        <label>Prédicateur / Invité<input id="preacher" placeholder="Ex. Pasteur Jean Dupont"></label>
-        <label>Lieu<input id="place" placeholder="Ex. Bohicon, quartier ..."></label>
-        <label>Informations complémentaires<textarea id="extra" rows="2" placeholder="Entrée libre • Contact : ..."></textarea></label>
-        <div class="section-heading photo-heading"><span>02</span><div><h2>Photos</h2><p>Ajoutez une photo du prédicateur ou de l'événement.</p></div></div>
+
+        <label>
+          Prédicateur / Invité
+          <input id="preacher" placeholder="Ex. Pasteur Jean Dupont">
+        </label>
+
+        <label>
+          Lieu
+          <input id="place" placeholder="Ex. Bohicon, quartier ...">
+        </label>
+
+        <label>
+          Informations complémentaires
+          <textarea id="extra" rows="2" placeholder="Entrée libre • Contact : ..."></textarea>
+        </label>
+
+        <div class="section-heading photo-heading">
+          <span>02</span>
+          <div>
+            <h2>Photos</h2>
+            <p>Ajoutez une photo du prédicateur ou de l'événement.</p>
+          </div>
+        </div>
+
         <label class="upload">
           <input id="photos" type="file" accept="image/*" multiple>
-          <span class="upload-icon">＋</span><strong>Ajouter des photos</strong><small>JPG ou PNG • Sélection depuis votre téléphone</small>
+          <span class="upload-icon">＋</span>
+          <strong>Ajouter des photos</strong>
+          <small>JPG ou PNG • Sélection depuis votre téléphone</small>
         </label>
+
         <div id="photoNames" class="photo-names">Aucune photo sélectionnée.</div>
-        <div class="section-heading photo-heading"><span>03</span><div><h2>Style graphique</h2><p>Choisissez une direction artistique.</p></div></div>
-        <div class="styles">
-          <label class="style-option"><input type="radio" name="style" value="royal" checked><span class="swatch royal"></span><b>Royal</b><small>Violet & or</small></label>
-          <label class="style-option"><input type="radio" name="style" value="light"><span class="swatch light"></span><b>Épuré</b><small>Clair & élégant</small></label>
-          <label class="style-option"><input type="radio" name="style" value="night"><span class="swatch night"></span><b>Impact</b><small>Bleu nuit & cuivre</small></label>
+
+        <div class="section-heading photo-heading">
+          <span>03</span>
+          <div>
+            <h2>Style graphique</h2>
+            <p>Choisissez une direction artistique.</p>
+          </div>
         </div>
-        <button class="primary" type="submit">Générer mon affiche <span>→</span></button>
-        <p class="notice">Prototype : les visuels sont composés automatiquement à partir de modèles graphiques. La génération par IA sera intégrée dans une prochaine étape.</p>
+
+        <div class="styles">
+          <label class="style-option">
+            <input type="radio" name="style" value="royal" checked>
+            <span class="swatch royal"></span>
+            <b>Royal</b>
+            <small>Violet & or</small>
+          </label>
+
+          <label class="style-option">
+            <input type="radio" name="style" value="light">
+            <span class="swatch light"></span>
+            <b>Épuré</b>
+            <small>Clair & élégant</small>
+          </label>
+
+          <label class="style-option">
+            <input type="radio" name="style" value="night">
+            <span class="swatch night"></span>
+            <b>Impact</b>
+            <small>Bleu nuit & cuivre</small>
+          </label>
+        </div>
+
+        <button class="primary" type="submit">
+          Générer mon affiche <span>→</span>
+        </button>
+
+        <p class="notice">
+          Prototype : les visuels sont composés automatiquement à partir de modèles graphiques. La génération par IA sera intégrée dans une prochaine étape.
+        </p>
       </form>
 
       <section class="preview-panel">
-        <div class="preview-head"><div><p class="eyebrow">APERÇU EN DIRECT</p><h2>Votre affiche</h2></div><span class="format-tag">PORTRAIT 4:5</span></div>
-        <div class="canvas-wrap"><canvas id="poster" width="1080" height="1350" aria-label="Aperçu de l'affiche générée"></canvas></div>
+        <div class="preview-head">
+          <div>
+            <p class="eyebrow">APERÇU EN DIRECT</p>
+            <h2>Votre affiche</h2>
+          </div>
+          <span class="format-tag">PORTRAIT 4:5</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="poster" width="1080" height="1350" aria-label="Aperçu de l'affiche générée"></canvas>
+        </div>
+
         <div class="preview-actions">
           <button id="download" class="secondary" type="button">↓ Télécharger l'affiche</button>
           <button id="regenerate" class="ghost" type="button">Actualiser l'aperçu</button>
         </div>
-        <p class="preview-tip">Conseil : vérifiez soigneusement la date, l'heure et les coordonnées avant de partager votre affiche.</p>
+
+        <p class="preview-tip">
+          Conseil : vérifiez soigneusement la date, l'heure et les coordonnées avant de partager votre affiche.
+        </p>
       </section>
     </section>
   </main>
-  <footer>CHURCH CREATIVE STUDIO · Prototype de travail · La marque définitive reste à choisir.</footer>
+
+  <footer>GOSPEL CONNECT · Studio de création d'affiches</footer>
+
+  <!-- Générateur d'affiches existant -->
   <script src="app.js"></script>
+
+  <!-- Liaison avec les événements Firebase -->
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+
+    import {
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const eventSelect = document.getElementById("eventSelect");
+    const eventMessage = document.getElementById("eventMessage");
+
+    const champs = {
+      category: document.getElementById("category"),
+      theme: document.getElementById("theme"),
+      date: document.getElementById("date"),
+      time: document.getElementById("time"),
+      preacher: document.getElementById("preacher"),
+      place: document.getElementById("place"),
+      extra: document.getElementById("extra"),
+      church: document.getElementById("church")
+    };
+
+    let evenements = [];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        eventMessage.textContent =
+          "Connectez-vous à votre espace d'église pour retrouver vos événements.";
+        return;
+      }
+
+      eventSelect.disabled = true;
+      eventMessage.textContent = "Récupération de vos événements...";
+
+      try {
+        // Récupérer le profil de l'église
+        const profilRef = doc(db, "churches", user.uid);
+        const profilSnap = await getDoc(profilRef);
+
+        if (profilSnap.exists()) {
+          const profil = profilSnap.data();
+
+          if (!champs.church.value.trim() && profil.name) {
+            champs.church.value = profil.name;
+            champs.church.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        }
+
+        // Récupérer les événements de cette église
+        const reference = collection(
+          db,
+          "churches",
+          user.uid,
+          "evenements"
+        );
+
+        const requete = query(reference, orderBy("date", "asc"));
+        const resultat = await getDocs(requete);
+
+        evenements = resultat.docs.map(element => ({
+          id: element.id,
+          ...element.data()
+        }));
+
+        eventSelect.innerHTML = "";
+
+        const optionInitiale = document.createElement("option");
+        optionInitiale.value = "";
+        optionInitiale.textContent = "-- Sélectionner un événement --";
+        eventSelect.appendChild(optionInitiale);
+
+        if (evenements.length === 0) {
+          eventMessage.textContent =
+            "Aucun événement enregistré. Vous pouvez remplir le formulaire manuellement.";
+          return;
+        }
+
+        evenements.forEach(evenement => {
+          const option = document.createElement("option");
+          option.value = evenement.id;
+
+          option.textContent =
+            (evenement.date || "Date non précisée") +
+            " — " +
+            (evenement.titre || "Événement sans titre");
+
+          eventSelect.appendChild(option);
+        });
+
+        eventMessage.textContent =
+          evenements.length + " événement(s) disponible(s).";
+
+      } catch (erreur) {
+        console.error("Erreur événements :", erreur);
+
+        eventMessage.textContent =
+          "Impossible de charger les événements. Vérifiez votre connexion.";
+      } finally {
+        eventSelect.disabled = false;
+      }
+    });
+
+    // Convertir le type d'événement si nécessaire
+    function choisirCategorie(type) {
+      const correspondances = {
+        "Culte spécial": "Culte dominical",
+        "Évangélisation": "Campagne d'évangélisation",
+        "Autre": "Autre programme"
+      };
+
+      const valeur = correspondances[type] || type;
+
+      const optionExistante = Array.from(
+        champs.category.options
+      ).find(option => option.value === valeur);
+
+      if (optionExistante) {
+        champs.category.value = valeur;
+      } else if (type) {
+        const nouvelleOption = document.createElement("option");
+        nouvelleOption.value = type;
+        nouvelleOption.textContent = type;
+        champs.category.appendChild(nouvelleOption);
+        champs.category.value = type;
+      }
+    }
+
+    // Remplir automatiquement les champs de l'affiche
+    eventSelect.addEventListener("change", () => {
+      const evenement = evenements.find(
+        element => element.id === eventSelect.value
+      );
+
+      if (!evenement) return;
+
+      choisirCategorie(evenement.type || "");
+
+      champs.theme.value = evenement.titre || "";
+      champs.date.value = evenement.date || "";
+      champs.time.value = evenement.heure || "";
+      champs.preacher.value = evenement.invite || "";
+      champs.place.value = evenement.lieu || "";
+      champs.extra.value = evenement.description || "";
+
+      // Actualiser l'aperçu du studio
+      document.getElementById("posterForm").dispatchEvent(
+        new Event("input", { bubbles: true })
+      );
+
+      document.getElementById("posterForm").dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      eventMessage.textContent =
+        "Les informations de l'événement ont été ajoutées à votre affiche.";
+    });
+  </script>
+
   <script>
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () =>
+        navigator.serviceWorker.register("./sw.js").catch(() => {})
+      );
+    }
   </script>
 </body>
 </html>
