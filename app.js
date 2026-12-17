@@ -4,9 +4,11 @@ const canvas = $("poster");
 const ctx = canvas.getContext("2d");
 
 let uploaded = [];
-let dernierURL = null;
 
-// Bibliothèque des modèles
+// =====================================
+// 1. BIBLIOTHÈQUE DES MODÈLES
+// =====================================
+
 const modeles = [
   { id: "royal", nom: "1. Royal — Culte élégant" },
   { id: "lumiere", nom: "2. Lumière — Design épuré" },
@@ -16,49 +18,72 @@ const modeles = [
   { id: "adoration", nom: "6. Adoration — Programme spirituel" }
 ];
 
-// Ajouter le sélecteur de modèles dans le formulaire
+// =====================================
+// 2. INSTALLATION DE LA BIBLIOTHÈQUE
+// =====================================
+
 function installerBibliotheque() {
+  const formulaire = $("posterForm");
   const styles = document.querySelector(".styles");
 
-  if (!styles || $("posterTemplate")) return;
+  if (!formulaire || $("posterTemplate")) return;
 
   const bloc = document.createElement("div");
+
   bloc.className = "template-library";
 
+  bloc.style.cssText = `
+    display:block;
+    width:100%;
+    margin:25px 0;
+    padding:18px;
+    background:#f4f0e8;
+    border:2px solid #d4b36b;
+    border-radius:12px;
+    box-sizing:border-box;
+  `;
+
   bloc.innerHTML = `
-    <div class="section-heading photo-heading">
-      <span>04</span>
-      <div>
-        <h2>Bibliothèque de modèles</h2>
-        <p>Choisissez le design de votre affiche.</p>
-      </div>
+    <div style="margin-bottom:15px;">
+      <h2 style="margin:0 0 8px;color:#29234d;">
+        Bibliothèque de modèles professionnels
+      </h2>
+
+      <p style="margin:0;color:#555;">
+        Choisissez parmi nos six créations pour votre affiche.
+      </p>
     </div>
 
-    <label for="posterTemplate">
-      Modèle graphique
+    <label for="posterTemplate" style="display:block;font-weight:bold;">
+      Sélectionner un modèle
+
       <select id="posterTemplate"
-        style="width:100%;padding:13px;margin-top:8px;border:1px solid #ccc;border-radius:8px;">
+        style="display:block;width:100%;padding:14px;margin-top:10px;border:2px solid #d4b36b;border-radius:8px;background:white;font-size:16px;box-sizing:border-box;">
+
         ${modeles.map(m =>
           `<option value="${m.id}">${m.nom}</option>`
         ).join("")}
+
       </select>
     </label>
   `;
 
-  const ancienTitre = styles.previousElementSibling;
-
-  if (ancienTitre) {
-    ancienTitre.insertAdjacentElement("beforebegin", bloc);
+  if (styles) {
+    styles.insertAdjacentElement("afterend", bloc);
   } else {
-    styles.insertAdjacentElement("beforebegin", bloc);
+    formulaire.appendChild(bloc);
   }
 
   $("posterTemplate").addEventListener("change", render);
 }
 
+// Installer la bibliothèque
 installerBibliotheque();
 
-// Photos
+// =====================================
+// 3. GESTION DES PHOTOS
+// =====================================
+
 $("photos").addEventListener("change", e => {
   uploaded = [...e.target.files].slice(0, 5);
 
@@ -69,7 +94,10 @@ $("photos").addEventListener("change", e => {
   render();
 });
 
-// Actualisation du formulaire
+// =====================================
+// 4. ACTUALISATION DU FORMULAIRE
+// =====================================
+
 $("posterForm").addEventListener("input", render);
 $("posterForm").addEventListener("change", render);
 
@@ -80,27 +108,37 @@ $("posterForm").addEventListener("submit", e => {
 
 $("regenerate").addEventListener("click", render);
 
-// Télécharger l'affiche
+// =====================================
+// 5. TÉLÉCHARGEMENT DE L'AFFICHE
+// =====================================
+
 $("download").addEventListener("click", () => {
   render();
 
   setTimeout(() => {
     const a = document.createElement("a");
+
     a.download = "affiche-gospel-connect.png";
     a.href = canvas.toDataURL("image/png");
+
     a.click();
-  }, uploaded.length ? 350 : 50);
+  }, uploaded.length ? 700 : 50);
 });
 
-// Récupération des champs
+// =====================================
+// 6. RÉCUPÉRATION DES INFORMATIONS
+// =====================================
+
 function text(id, fallback = "") {
   return $(id).value.trim() || fallback;
 }
 
 function selectedStyle() {
-  return document.querySelector(
+  const selected = document.querySelector(
     'input[name="style"]:checked'
-  ).value;
+  );
+
+  return selected ? selected.value : "royal";
 }
 
 function wrapText(value, maxWidth, font) {
@@ -126,7 +164,15 @@ function wrapText(value, maxWidth, font) {
   return lines;
 }
 
-function drawLines(lines, x, y, lineHeight, font, color, align = "center") {
+function drawLines(
+  lines,
+  x,
+  y,
+  lineHeight,
+  font,
+  color,
+  align = "center"
+) {
   ctx.font = font;
   ctx.fillStyle = color;
   ctx.textAlign = align;
@@ -156,7 +202,10 @@ function formatDate(v) {
   }).toUpperCase();
 }
 
-// Dessiner les décorations selon le modèle choisi
+// =====================================
+// 7. DÉCORATION DES SIX MODÈLES
+// =====================================
+
 function decorerAffiche(modele, t) {
   ctx.save();
 
@@ -197,6 +246,7 @@ function decorerAffiche(modele, t) {
 
   if (modele === "reveil") {
     ctx.fillStyle = t.accent;
+
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(1080, 0);
@@ -241,7 +291,10 @@ function decorerAffiche(modele, t) {
   ctx.restore();
 }
 
-// Construction de l'affiche
+// =====================================
+// 8. CONSTRUCTION DE L'AFFICHE
+// =====================================
+
 function render() {
   const style = selectedStyle();
 
@@ -257,6 +310,7 @@ function render() {
       panel: "#29234d",
       overlay: "rgba(12,9,28,.65)"
     },
+
     light: {
       bg: "#f5f0e6",
       accent: "#9b7841",
@@ -264,6 +318,7 @@ function render() {
       panel: "#e9dfcd",
       overlay: "rgba(28,22,32,.35)"
     },
+
     night: {
       bg: "#071d35",
       accent: "#d38a5b",
@@ -276,6 +331,7 @@ function render() {
   const t = themes[style];
 
   ctx.clearRect(0, 0, 1080, 1350);
+
   ctx.fillStyle = t.bg;
   ctx.fillRect(0, 0, 1080, 1350);
 
@@ -395,7 +451,7 @@ function render() {
       ctx.fillText(preacher.toUpperCase(), 540, y, 850);
     }
 
-    // Bloc des informations
+    // Informations de l'événement
     const boxY = 920;
 
     roundedRect(
@@ -441,6 +497,7 @@ function render() {
     ctx.textAlign = "center";
     ctx.fillStyle = t.accent;
     ctx.font = "bold 22px Arial";
+
     ctx.fillText(
       "VOUS ÊTES LES BIENVENUS",
       540,
@@ -449,6 +506,7 @@ function render() {
 
     ctx.fillStyle = t.light;
     ctx.font = "18px Arial";
+
     ctx.fillText(
       "GOSPEL CONNECT",
       540,
@@ -456,7 +514,10 @@ function render() {
     );
   };
 
-  // Image de fond facultative
+  // =====================================
+  // 9. IMAGE DE FOND FACULTATIVE
+  // =====================================
+
   if (uploaded.length) {
     const img = new Image();
     const url = URL.createObjectURL(uploaded[0]);
@@ -483,6 +544,7 @@ function render() {
       );
 
       ctx.restore();
+
       URL.revokeObjectURL(url);
 
       ctx.fillStyle = t.overlay;
@@ -501,5 +563,9 @@ function render() {
     finish();
   }
 }
+
+// =====================================
+// 10. AFFICHAGE INITIAL
+// =====================================
 
 render();
