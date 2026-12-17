@@ -5,10 +5,6 @@ const ctx = canvas.getContext("2d");
 
 let uploaded = [];
 
-// =====================================
-// 1. BIBLIOTHÈQUE DES MODÈLES
-// =====================================
-
 const modeles = [
   { id: "royal", nom: "1. Royal — Culte élégant" },
   { id: "lumiere", nom: "2. Lumière — Design épuré" },
@@ -18,9 +14,7 @@ const modeles = [
   { id: "adoration", nom: "6. Adoration — Programme spirituel" }
 ];
 
-// =====================================
-// 2. INSTALLATION DE LA BIBLIOTHÈQUE
-// =====================================
+// INSTALLATION DE LA BIBLIOTHÈQUE
 
 function installerBibliotheque() {
   const formulaire = $("posterForm");
@@ -48,7 +42,6 @@ function installerBibliotheque() {
       <h2 style="margin:0 0 8px;color:#29234d;">
         Bibliothèque de modèles professionnels
       </h2>
-
       <p style="margin:0;color:#555;">
         Choisissez parmi nos six créations pour votre affiche.
       </p>
@@ -77,12 +70,9 @@ function installerBibliotheque() {
   $("posterTemplate").addEventListener("change", render);
 }
 
-// Installer la bibliothèque
 installerBibliotheque();
 
-// =====================================
-// 3. GESTION DES PHOTOS
-// =====================================
+// GESTION DES PHOTOS
 
 $("photos").addEventListener("change", e => {
   uploaded = [...e.target.files].slice(0, 5);
@@ -94,9 +84,7 @@ $("photos").addEventListener("change", e => {
   render();
 });
 
-// =====================================
-// 4. ACTUALISATION DU FORMULAIRE
-// =====================================
+// ACTUALISATION DU FORMULAIRE
 
 $("posterForm").addEventListener("input", render);
 $("posterForm").addEventListener("change", render);
@@ -108,26 +96,20 @@ $("posterForm").addEventListener("submit", e => {
 
 $("regenerate").addEventListener("click", render);
 
-// =====================================
-// 5. TÉLÉCHARGEMENT DE L'AFFICHE
-// =====================================
+// TÉLÉCHARGEMENT
 
 $("download").addEventListener("click", () => {
   render();
 
   setTimeout(() => {
     const a = document.createElement("a");
-
     a.download = "affiche-gospel-connect.png";
     a.href = canvas.toDataURL("image/png");
-
     a.click();
   }, uploaded.length ? 700 : 50);
 });
 
-// =====================================
-// 6. RÉCUPÉRATION DES INFORMATIONS
-// =====================================
+// RÉCUPÉRATION DES CHAMPS
 
 function text(id, fallback = "") {
   return $(id).value.trim() || fallback;
@@ -202,9 +184,7 @@ function formatDate(v) {
   }).toUpperCase();
 }
 
-// =====================================
-// 7. DÉCORATION DES SIX MODÈLES
-// =====================================
+// DÉCORATION DES SIX MODÈLES
 
 function decorerAffiche(modele, t) {
   ctx.save();
@@ -291,9 +271,7 @@ function decorerAffiche(modele, t) {
   ctx.restore();
 }
 
-// =====================================
-// 8. CONSTRUCTION DE L'AFFICHE
-// =====================================
+// CONSTRUCTION DE L'AFFICHE
 
 function render() {
   const style = selectedStyle();
@@ -331,27 +309,15 @@ function render() {
   const t = themes[style];
 
   ctx.clearRect(0, 0, 1080, 1350);
-
   ctx.fillStyle = t.bg;
   ctx.fillRect(0, 0, 1080, 1350);
 
   const finish = () => {
     decorerAffiche(modele, t);
 
-    const church = text(
-      "church",
-      "NOM DE VOTRE ÉGLISE"
-    ).toUpperCase();
-
-    const category = text(
-      "category",
-      "CULTE"
-    ).toUpperCase();
-
-    const theme = text(
-      "theme",
-      "VOTRE THÈME ICI"
-    ).toUpperCase();
+    const church = text("church", "NOM DE VOTRE ÉGLISE").toUpperCase();
+    const category = text("category", "CULTE").toUpperCase();
+    const theme = text("theme", "VOTRE THÈME ICI").toUpperCase();
 
     const preacher = text("preacher");
     const date = formatDate(text("date"));
@@ -361,12 +327,10 @@ function render() {
 
     ctx.textAlign = "center";
 
-    // Nom de l'église
     ctx.fillStyle = t.accent;
     ctx.font = "bold 27px Arial";
     ctx.fillText(church, 540, 190, 850);
 
-    // Catégorie
     if (modele === "lumiere") {
       ctx.textAlign = "left";
       ctx.font = "bold 29px Arial";
@@ -379,7 +343,6 @@ function render() {
       ctx.fillText(category, 540, 260, 850);
     }
 
-    // Position et style du thème
     let themeY = 440;
     let themeFont = "bold 76px Georgia";
     let align = "center";
@@ -392,7 +355,6 @@ function render() {
       themeFont = "bold 75px Georgia";
       align = "left";
       themeX = 110;
-      maxWidth = 850;
     }
 
     if (modele === "impact") {
@@ -419,11 +381,7 @@ function render() {
       lineHeight = 92;
     }
 
-    const lignes = wrapText(
-      theme,
-      maxWidth,
-      themeFont
-    ).slice(0, 3);
+    const lignes = wrapText(theme, maxWidth, themeFont).slice(0, 3);
 
     drawLines(
       lignes,
@@ -437,7 +395,6 @@ function render() {
 
     let y = themeY + lignes.length * lineHeight + 35;
 
-    // Prédicateur
     if (preacher) {
       ctx.textAlign = "center";
       ctx.fillStyle = t.accent;
@@ -451,7 +408,6 @@ function render() {
       ctx.fillText(preacher.toUpperCase(), 540, y, 850);
     }
 
-    // Informations de l'événement
     const boxY = 920;
 
     roundedRect(
@@ -475,13 +431,8 @@ function render() {
     ctx.font = "27px Arial";
     ctx.fillText(place, 540, boxY + 180, 820);
 
-    // Informations supplémentaires
     if (extra) {
-      const lignesExtra = wrapText(
-        extra,
-        850,
-        "23px Arial"
-      ).slice(0, 2);
+      const lignesExtra = wrapText(extra, 850, "23px Arial").slice(0, 2);
 
       drawLines(
         lignesExtra,
@@ -493,30 +444,17 @@ function render() {
       );
     }
 
-    // Signature
     ctx.textAlign = "center";
     ctx.fillStyle = t.accent;
     ctx.font = "bold 22px Arial";
-
-    ctx.fillText(
-      "VOUS ÊTES LES BIENVENUS",
-      540,
-      1270
-    );
+    ctx.fillText("VOUS ÊTES LES BIENVENUS", 540, 1270);
 
     ctx.fillStyle = t.light;
     ctx.font = "18px Arial";
-
-    ctx.fillText(
-      "GOSPEL CONNECT",
-      540,
-      1300
-    );
+    ctx.fillText("GOSPEL CONNECT", 540, 1300);
   };
 
-  // =====================================
-  // 9. IMAGE DE FOND FACULTATIVE
-  // =====================================
+  // IMAGE DE FOND
 
   if (uploaded.length) {
     const img = new Image();
@@ -524,7 +462,6 @@ function render() {
 
     img.onload = () => {
       ctx.save();
-
       ctx.globalAlpha = 0.42;
 
       const scale = Math.max(
@@ -544,7 +481,6 @@ function render() {
       );
 
       ctx.restore();
-
       URL.revokeObjectURL(url);
 
       ctx.fillStyle = t.overlay;
@@ -564,8 +500,6 @@ function render() {
   }
 }
 
-// =====================================
-// 10. AFFICHAGE INITIAL
-// =====================================
+// AFFICHAGE INITIAL
 
 render();
