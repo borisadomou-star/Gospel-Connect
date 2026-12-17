@@ -1,4 +1,4 @@
-# Church Creative Studio — prototype
+# Gospel Connect — Studio numérique pour les églises
 
 Prototype mobile-first d'un studio de création d'affiches pour les églises.
 
