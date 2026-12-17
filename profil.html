@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil de mon église - Gospel Connect</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #222;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+    }
+    h2 { color: #243b70; }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #243b70;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #message { margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Profil de mon église</h2>
+    <p>Renseignez les informations de votre église.</p>
+
+    <form id="profilForm">
+      <label>Nom de l'église</label>
+      <input id="nom" required>
+
+      <label>Dénomination</label>
+      <input id="denomination" placeholder="Ex : Assemblées de Dieu">
+
+      <label>Nom du pasteur responsable</label>
+      <input id="pasteur">
+
+      <label>Adresse de l'église</label>
+      <input id="adresse">
+
+      <label>Téléphone</label>
+      <input id="telephone">
+
+      <label>Adresse e-mail</label>
+      <input id="email" type="email">
+
+      <label>Lien du logo de l'église</label>
+      <input id="logo" type="url" placeholder="https://...">
+
+      <label>Couleur principale</label>
+      <input id="couleur" type="color" value="#243b70">
+
+      <button type="submit">Enregistrer mon profil</button>
+    </form>
+
+    <p id="message"></p>
+    <p><a href="./dashboard.html">Retour au tableau de bord</a></p>
+  </div>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      doc, getDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const form = document.getElementById("profilForm");
+    const message = document.getElementById("message");
+    let utilisateur = null;
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "./connexion.html";
+        return;
+      }
+
+      utilisateur = user;
+
+      try {
+        const reference = doc(db, "churches", user.uid);
+        const resultat = await getDoc(reference);
+
+        if (resultat.exists()) {
+          const data = resultat.data();
+
+          document.getElementById("nom").value = data.name || "";
+          document.getElementById("denomination").value = data.denomination || "";
+          document.getElementById("pasteur").value = data.pasteur || "";
+          document.getElementById("adresse").value = data.adresse || "";
+          document.getElementById("telephone").value = data.telephone || "";
+          document.getElementById("email").value = data.emailContact || "";
+          document.getElementById("logo").value = data.logo || "";
+          document.getElementById("couleur").value = data.couleur || "#243b70";
+        }
+      } catch (erreur) {
+        message.textContent = "Erreur de chargement du profil.";
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!utilisateur) return;
+
+      const donnees = {
+        name: document.getElementById("nom").value.trim(),
+        denomination: document.getElementById("denomination").value.trim(),
+        pasteur: document.getElementById("pasteur").value.trim(),
+        adresse: document.getElementById("adresse").value.trim(),
+        telephone: document.getElementById("telephone").value.trim(),
+        emailContact: document.getElementById("email").value.trim(),
+        logo: document.getElementById("logo").value.trim(),
+        couleur: document.getElementById("couleur").value,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(
+          doc(db, "churches", utilisateur.uid),
+          donnees,
+          { merge: true }
+        );
+
+        message.textContent = "Profil de l'église enregistré avec succès !";
+        message.style.color = "green";
+      } catch (erreur) {
+        message.textContent = "Échec de l'enregistrement : " + erreur.message;
+        message.style.color = "red";
+      }
+    });
+  </script>
+</body>
+</html>
