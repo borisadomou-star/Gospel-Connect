@@ -5,20 +5,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b50">
-  <title>Connexion | Gospel Connect</title>
+  <title>Gospel Connect | Connexion</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #102b50, #176b65);
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#102b50,#176b65);
       color: #172b46;
     }
+
     .container {
       width: 100%;
       max-width: 430px;
@@ -27,6 +30,7 @@
       padding: 30px 24px;
       box-shadow: 0 15px 45px #0003;
     }
+
     .logo {
       text-align: center;
       font-size: 27px;
@@ -34,12 +38,14 @@
       color: #12345b;
       margin-bottom: 8px;
     }
+
     .subtitle {
       text-align: center;
       color: #68778a;
       font-size: 14px;
       margin-bottom: 25px;
     }
+
     .tabs {
       display: flex;
       background: #eef2f6;
@@ -47,6 +53,7 @@
       border-radius: 10px;
       margin-bottom: 22px;
     }
+
     .tabs button {
       width: 50%;
       border: 0;
@@ -57,26 +64,27 @@
       font-weight: bold;
       color: #52647a;
     }
+
     .tabs button.active {
       background: white;
       color: #12345b;
-      box-shadow: 0 2px 6px #0001;
     }
+
     label {
       display: block;
       margin: 14px 0 7px;
       font-size: 14px;
       font-weight: bold;
     }
+
     input {
       width: 100%;
       padding: 14px;
       border: 1px solid #d8e0e9;
       border-radius: 9px;
       font-size: 15px;
-      outline: none;
     }
-    input:focus { border-color: #176b65; }
+
     .main-btn {
       width: 100%;
       border: 0;
@@ -89,7 +97,9 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     .main-btn:disabled { opacity: .6; }
+
     .forgot {
       display: block;
       text-align: right;
@@ -98,13 +108,16 @@
       font-size: 13px;
       cursor: pointer;
     }
+
     #message {
       margin-top: 15px;
       font-size: 14px;
       line-height: 1.5;
       text-align: center;
     }
+
     .hidden { display: none; }
+
     .footer {
       text-align: center;
       margin-top: 24px;
@@ -113,147 +126,232 @@
     }
   </style>
 </head>
+
 <body>
-  <main class="container">
-    <div class="logo">✦ Gospel Connect</div>
-    <div class="subtitle">
-      Le studio numérique au service des églises
+
+<main class="container">
+
+  <div class="logo">✦ Gospel Connect</div>
+
+  <div class="subtitle">
+    Le studio numérique au service des églises
+  </div>
+
+  <div class="tabs">
+    <button type="button" id="loginTab" class="active">
+      Connexion
+    </button>
+
+    <button type="button" id="registerTab">
+      Inscription
+    </button>
+  </div>
+
+  <form id="authForm">
+
+    <div id="churchField" class="hidden">
+      <label for="church">Nom de votre église</label>
+      <input id="church" type="text"
+        placeholder="Nom de votre église">
     </div>
 
-    <div class="tabs">
-      <button id="loginTab" class="active">Connexion</button>
-      <button id="registerTab">Inscription</button>
-    </div>
+    <label for="email">Adresse e-mail</label>
+    <input id="email" type="email"
+      placeholder="exemple@email.com" required>
 
-    <form id="authForm">
-      <div id="churchField" class="hidden">
-        <label for="church">Nom de votre église</label>
-        <input id="church" type="text"
-          placeholder="Ex. : Église de la Grâce">
-      </div>
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password"
+      placeholder="Au moins 6 caractères"
+      minlength="6" required>
 
-      <label for="email">Adresse e-mail</label>
-      <input id="email" type="email"
-        placeholder="exemple@email.com" required>
+    <button class="main-btn" id="submitBtn" type="submit">
+      Se connecter
+    </button>
 
-      <label for="password">Mot de passe</label>
-      <input id="password" type="password"
-        placeholder="Au moins 6 caractères" required minlength="6">
+  </form>
 
-      <button class="main-btn" id="submitBtn" type="submit">
-        Se connecter
-      </button>
-    </form>
+  <span id="forgot" class="forgot">
+    Mot de passe oublié ?
+  </span>
 
-    <span id="forgot" class="forgot">
-      Mot de passe oublié ?
-    </span>
+  <div id="message" role="status"></div>
 
-    <div id="message" role="status"></div>
+  <div class="footer">
+    Gospel Connect © 2026 — Tous droits réservés
+  </div>
 
-    <div class="footer">
-      Gospel Connect © 2026 — Tous droits réservés
-    </div>
-  </main>
+</main>
 
-  <script type="module">
-    import { auth } from "./firebase.js";
-    import {
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+<script type="module">
 
-    const form = document.getElementById("authForm");
-    const loginTab = document.getElementById("loginTab");
-    const registerTab = document.getElementById("registerTab");
-    const churchField = document.getElementById("churchField");
-    const church = document.getElementById("church");
-    const email = document.getElementById("email");
-    const password = document.getElementById("password");
-    const submitBtn = document.getElementById("submitBtn");
-    const message = document.getElementById("message");
-    const forgot = document.getElementById("forgot");
+import { auth, db } from "./firebase.js";
 
-    let mode = "login";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    function showMessage(text, success = false) {
-      message.textContent = text;
-      message.style.color = success ? "#167348" : "#c0392b";
-    }
+import {
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    function setMode(newMode) {
-      mode = newMode;
-      const registering = mode === "register";
+const form = document.getElementById("authForm");
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+const churchField = document.getElementById("churchField");
+const church = document.getElementById("church");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const forgot = document.getElementById("forgot");
 
-      loginTab.classList.toggle("active", !registering);
-      registerTab.classList.toggle("active", registering);
-      churchField.classList.toggle("hidden", !registering);
-      church.required = registering;
-      submitBtn.textContent = registering
-        ? "Créer mon compte" : "Se connecter";
-      forgot.classList.toggle("hidden", registering);
-      message.textContent = "";
-    }
+let mode = "login";
 
-    loginTab.addEventListener("click", () => setMode("login"));
-    registerTab.addEventListener("click", () => setMode("register"));
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#167348" : "#c0392b";
+}
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      showMessage("");
-      submitBtn.disabled = true;
+function setMode(newMode) {
+  mode = newMode;
+  const registering = mode === "register";
 
-      try {
-        if (mode === "register") {
-          if (!church.value.trim()) {
-            throw new Error("Veuillez saisir le nom de votre église.");
-          }
+  loginTab.classList.toggle("active", !registering);
+  registerTab.classList.toggle("active", registering);
+  churchField.classList.toggle("hidden", !registering);
+  church.required = registering;
 
-          await createUserWithEmailAndPassword(
-            auth, email.value.trim(), password.value
-          );
+  submitBtn.textContent = registering
+    ? "Créer mon compte"
+    : "Se connecter";
 
-          showMessage(
-            "Votre compte a été créé. La prochaine étape sera la création de votre espace d'église.",
-            true
-          );
-        } else {
-          await signInWithEmailAndPassword(
-            auth, email.value.trim(), password.value
-          );
+  forgot.classList.toggle("hidden", registering);
+  message.textContent = "";
+}
 
-          showMessage("Connexion réussie !", true);
-          window.location.href = "./index.html";
-        }
-      } catch (error) {
-        const errors = {
-          "auth/email-already-in-use": "Cette adresse e-mail possède déjà un compte.",
-          "auth/invalid-email": "Adresse e-mail invalide.",
-          "auth/weak-password": "Le mot de passe doit contenir au moins 6 caractères.",
-          "auth/invalid-credential": "E-mail ou mot de passe incorrect.",
-          "auth/network-request-failed": "Vérifiez votre connexion Internet."
-        };
+loginTab.addEventListener("click", () => setMode("login"));
+registerTab.addEventListener("click", () => setMode("register"));
 
-        showMessage(errors[error.code] || error.message);
-      } finally {
-        submitBtn.disabled = false;
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  showMessage("");
+  submitBtn.disabled = true;
+
+  try {
+
+    if (mode === "register") {
+
+      const churchName = church.value.trim();
+      const userEmail = email.value.trim();
+
+      if (!churchName) {
+        throw new Error("Veuillez saisir le nom de votre église.");
       }
-    });
 
-    forgot.addEventListener("click", async () => {
-      if (!email.value.trim()) {
-        showMessage("Saisissez d'abord votre adresse e-mail.");
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        password.value
+      );
+
+      const user = credential.user;
+
+      await setDoc(doc(db, "churches", user.uid), {
+        name: churchName,
+        email: userEmail,
+        ownerUid: user.uid,
+        createdAt: serverTimestamp()
+      });
+
+      showMessage(
+        "Votre compte et votre espace d'église ont été créés avec succès !",
+        true
+      );
+
+      setTimeout(() => {
+        window.location.href = "./index.html";
+      }, 1800);
+
+    } else {
+
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email.value.trim(),
+        password.value
+      );
+
+      const user = credential.user;
+
+      const churchRef = doc(db, "churches", user.uid);
+      const churchSnapshot = await getDoc(churchRef);
+
+      if (!churchSnapshot.exists()) {
+        showMessage(
+          "Votre compte existe, mais son espace d'église n'est pas encore configuré."
+        );
         return;
       }
 
-      try {
-        await sendPasswordResetEmail(auth, email.value.trim());
-        showMessage("Un lien de réinitialisation a été envoyé par e-mail.", true);
-      } catch (error) {
-        showMessage("Impossible d'envoyer le lien. Vérifiez votre adresse e-mail.");
-      }
-    });
-  </script>
+      showMessage("Connexion réussie !", true);
+
+      setTimeout(() => {
+        window.location.href = "./index.html";
+      }, 1000);
+    }
+
+  } catch (error) {
+
+    const errors = {
+      "auth/email-already-in-use":
+        "Cette adresse e-mail possède déjà un compte.",
+      "auth/invalid-email":
+        "Adresse e-mail invalide.",
+      "auth/weak-password":
+        "Le mot de passe doit contenir au moins 6 caractères.",
+      "auth/invalid-credential":
+        "E-mail ou mot de passe incorrect.",
+      "auth/network-request-failed":
+        "Vérifiez votre connexion Internet.",
+      "permission-denied":
+        "Accès refusé par les règles de sécurité Firestore."
+    };
+
+    showMessage(errors[error.code] || error.message);
+
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+forgot.addEventListener("click", async () => {
+
+  if (!email.value.trim()) {
+    showMessage("Saisissez d'abord votre adresse e-mail.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email.value.trim());
+
+    showMessage(
+      "Un lien de réinitialisation a été envoyé par e-mail.",
+      true
+    );
+
+  } catch (error) {
+    showMessage(
+      "Impossible d'envoyer le lien. Vérifiez votre adresse e-mail."
+    );
+  }
+});
+
+</script>
+
 </body>
 </html>
