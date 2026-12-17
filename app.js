@@ -14,7 +14,16 @@ const modeles = [
   { id: "adoration", nom: "6. Adoration — Programme spirituel" }
 ];
 
-// INSTALLATION DE LA BIBLIOTHÈQUE
+const stylesParModele = {
+  royal: "royal",
+  lumiere: "light",
+  impact: "night",
+  reveil: "night",
+  excellence: "light",
+  adoration: "royal"
+};
+
+// BIBLIOTHÈQUE VISUELLE
 
 function installerBibliotheque() {
   const formulaire = $("posterForm");
@@ -33,32 +42,32 @@ function installerBibliotheque() {
     padding:18px;
     background:#f4f0e8;
     border:2px solid #d4b36b;
-    border-radius:12px;
+    border-radius:14px;
     box-sizing:border-box;
   `;
 
   bloc.innerHTML = `
-    <div style="margin-bottom:15px;">
+    <div style="margin-bottom:16px;">
       <h2 style="margin:0 0 8px;color:#29234d;">
         Bibliothèque de modèles professionnels
       </h2>
-      <p style="margin:0;color:#555;">
-        Choisissez parmi nos six créations pour votre affiche.
+
+      <p style="margin:0;color:#555;font-size:14px;">
+        Touchez un modèle pour choisir le design de votre affiche.
       </p>
     </div>
 
-    <label for="posterTemplate" style="display:block;font-weight:bold;">
-      Sélectionner un modèle
+    <select id="posterTemplate"
+      aria-label="Modèle sélectionné"
+      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+      ${modeles.map(m =>
+        `<option value="${m.id}">${m.nom}</option>`
+      ).join("")}
+    </select>
 
-      <select id="posterTemplate"
-        style="display:block;width:100%;padding:14px;margin-top:10px;border:2px solid #d4b36b;border-radius:8px;background:white;font-size:16px;box-sizing:border-box;">
-
-        ${modeles.map(m =>
-          `<option value="${m.id}">${m.nom}</option>`
-        ).join("")}
-
-      </select>
-    </label>
+    <div id="templateGallery"
+      style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+    </div>
   `;
 
   if (styles) {
@@ -67,7 +76,200 @@ function installerBibliotheque() {
     formulaire.appendChild(bloc);
   }
 
-  $("posterTemplate").addEventListener("change", render);
+  const galerie = $("templateGallery");
+  const select = $("posterTemplate");
+
+  const apercus = {
+    royal: {
+      fond: "#17152f",
+      accent: "#d4b36b",
+      titre: "CULTE",
+      sous: "LA PUISSANCE DE LA FOI"
+    },
+    lumiere: {
+      fond: "#f5f0e6",
+      accent: "#9b7841",
+      titre: "RENCONTRE",
+      sous: "UN NOUVEAU DÉPART"
+    },
+    impact: {
+      fond: "#071d35",
+      accent: "#d38a5b",
+      titre: "VEILLÉE",
+      sous: "UNE NUIT DE PRIÈRE"
+    },
+    reveil: {
+      fond: "#172d48",
+      accent: "#e5b64d",
+      titre: "ÉVANGÉLISATION",
+      sous: "JÉSUS-CHRIST SAUVE"
+    },
+    excellence: {
+      fond: "#eee7d9",
+      accent: "#9b7841",
+      titre: "SÉMINAIRE",
+      sous: "GRANDIR DANS LA FOI"
+    },
+    adoration: {
+      fond: "#28203e",
+      accent: "#d7b66d",
+      titre: "ADORATION",
+      sous: "ÉLEVONS NOS VOIX"
+    }
+  };
+
+  modeles.forEach(modele => {
+    const a = apercus[modele.id];
+
+    const bouton = document.createElement("button");
+
+    bouton.type = "button";
+    bouton.dataset.modele = modele.id;
+    bouton.setAttribute("aria-pressed", "false");
+
+    bouton.style.cssText = `
+      padding:9px;
+      border:2px solid #d6d0c5;
+      border-radius:12px;
+      background:white;
+      cursor:pointer;
+      text-align:left;
+      min-width:0;
+      transition:all .2s;
+    `;
+
+    bouton.innerHTML = `
+      <div style="
+        aspect-ratio:4/5;
+        width:100%;
+        background:${a.fond};
+        color:white;
+        border:3px solid ${a.accent};
+        box-sizing:border-box;
+        padding:10px 7px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:space-around;
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+      ">
+        <div style="
+          position:absolute;
+          inset:5px;
+          border:1px solid ${a.accent};
+          pointer-events:none;
+        "></div>
+
+        <div style="
+          color:${a.accent};
+          font-size:9px;
+          font-weight:bold;
+          letter-spacing:1px;
+          z-index:1;
+        ">GOSPEL CHURCH</div>
+
+        <div style="
+          color:${a.accent};
+          font-size:10px;
+          font-weight:bold;
+          z-index:1;
+        ">${a.titre}</div>
+
+        <div style="
+          font-family:Georgia,serif;
+          font-size:clamp(12px,3vw,19px);
+          font-weight:bold;
+          line-height:1.2;
+          padding:0 5px;
+          z-index:1;
+        ">${a.sous}</div>
+
+        <div style="
+          background:${a.accent};
+          color:${a.fond};
+          font-size:9px;
+          font-weight:bold;
+          padding:6px 10px;
+          z-index:1;
+        ">DATE • HEURE</div>
+
+        <div style="
+          color:${a.accent};
+          font-size:8px;
+          z-index:1;
+        ">VOUS ÊTES LES BIENVENUS</div>
+      </div>
+
+      <div style="padding:9px 2px 2px;">
+        <div style="
+          font-size:13px;
+          font-weight:bold;
+          color:#29234d;
+        ">${modele.nom}</div>
+
+        <div class="template-status"
+          style="font-size:11px;color:#777;margin-top:4px;">
+          Toucher pour choisir
+        </div>
+      </div>
+    `;
+
+    bouton.addEventListener("click", () => {
+      select.value = modele.id;
+
+      const styleChoisi = stylesParModele[modele.id];
+
+      const radio = document.querySelector(
+        `input[name="style"][value="${styleChoisi}"]`
+      );
+
+      if (radio) {
+        radio.checked = true;
+      }
+
+      actualiserSelection();
+      render();
+    });
+
+    galerie.appendChild(bouton);
+  });
+
+  function actualiserSelection() {
+    galerie.querySelectorAll("button").forEach(bouton => {
+      const actif = bouton.dataset.modele === select.value;
+
+      bouton.style.borderColor =
+        actif ? "#9b7841" : "#d6d0c5";
+
+      bouton.style.background =
+        actif ? "#fff8e8" : "#ffffff";
+
+      bouton.style.boxShadow =
+        actif ? "0 0 0 2px #d4b36b" : "none";
+
+      bouton.setAttribute("aria-pressed", String(actif));
+
+      const statut = bouton.querySelector(".template-status");
+
+      if (statut) {
+        statut.textContent = actif
+          ? "✓ Modèle sélectionné"
+          : "Toucher pour choisir";
+
+        statut.style.color = actif ? "#80602d" : "#777";
+        statut.style.fontWeight = actif ? "bold" : "normal";
+      }
+    });
+  }
+
+  select.addEventListener("change", () => {
+    actualiserSelection();
+    render();
+  });
+
+  actualiserSelection();
 }
 
 installerBibliotheque();
@@ -432,7 +634,11 @@ function render() {
     ctx.fillText(place, 540, boxY + 180, 820);
 
     if (extra) {
-      const lignesExtra = wrapText(extra, 850, "23px Arial").slice(0, 2);
+      const lignesExtra = wrapText(
+        extra,
+        850,
+        "23px Arial"
+      ).slice(0, 2);
 
       drawLines(
         lignesExtra,
