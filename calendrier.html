@@ -4,123 +4,708 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendrier - Gospel Connect</title>
+<meta name="theme-color" content="#101c30">
+<meta name="description" content="Calendrier des programmes de votre église avec Gospel Connect.">
+<title>Calendrier | Gospel Connect</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
+:root {
+  --navy:#101c30;
+  --navy2:#203b5b;
+  --gold:#c6a467;
+  --gold-light:#ead8b3;
+  --ivory:#f7f5f0;
+  --white:#fff;
+  --ink:#202b3a;
+  --muted:#7b8491;
+  --line:#e8e7e2;
+  --green:#237653;
+  --shadow:0 14px 40px rgba(16,28,48,.07);
+}
+
+* { box-sizing:border-box; }
+
 body {
-  margin: 0;
-  padding: 15px;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #222;
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
 }
-.container { max-width: 850px; margin: auto; }
-header {
-  background: #243b70;
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
+
+button { font:inherit; cursor:pointer; }
+
+.layout {
+  min-height:100vh;
+  display:flex;
 }
-header a { color: white; }
-.card {
-  background: white;
-  padding: 18px;
-  margin-top: 18px;
-  border-radius: 12px;
+
+.sidebar {
+  width:245px;
+  background:var(--navy);
+  color:white;
+  padding:30px 19px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
 }
-.navigation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 8px 34px;
 }
-button {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 7px;
-  background: #243b70;
-  color: white;
-  cursor: pointer;
+
+.brand-mark {
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;
 }
-#mois { text-transform: capitalize; text-align: center; }
-.calendrier {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-  margin-top: 18px;
+
+.brand-name {
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.5px;
 }
-.jour-semaine {
-  text-align: center;
-  font-weight: bold;
-  padding: 8px 2px;
-  font-size: 13px;
+
+.brand-name span {
+  display:block;
+  font-size:9px;
+  color:var(--gold-light);
+  letter-spacing:2px;
+  margin-top:3px;
 }
-.case {
-  min-height: 75px;
-  border: 1px solid #e0e3eb;
-  border-radius: 7px;
-  padding: 6px;
-  background: white;
-  cursor: pointer;
-  text-align: left;
-  color: #222;
+
+.nav-title {
+  color:#8290a2;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  padding:12px;
 }
-.case.vide { background: #f7f8fa; cursor: default; }
-.case.aujourdhui { border: 2px solid #243b70; }
-.case.selectionnee { background: #e5edff; border: 2px solid #243b70; }
-.numero { font-weight: bold; }
-.point {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: #16834b;
-  border-radius: 50%;
-  margin-top: 8px;
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  margin:3px 0;
+  color:#c4ccd6;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  border-radius:10px;
+  transition:.2s;
 }
-.evenement {
-  border-left: 4px solid #16834b;
-  background: #f4f7fb;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 6px;
+
+.nav-link:hover,.nav-link.active {
+  background:rgba(198,164,103,.15);
+  color:var(--gold-light);
 }
-.evenement h3 { margin: 0 0 8px; color: #243b70; }
-#message { margin-top: 12px; }
-@media(max-width: 450px) {
-  body { padding: 9px; }
-  .case { min-height: 55px; padding: 4px; font-size: 12px; }
-  .jour-semaine { font-size: 11px; }
-  button { padding: 9px; }
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:18px 10px 0;
+  border-top:1px solid rgba(255,255,255,.12);
+  color:#9ba7b5;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:30px 4.5%;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.breadcrumb {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+.breadcrumb strong { color:var(--navy); }
+
+.top-label {
+  background:#eee8dc;
+  color:#81663b;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(115deg,#101c30,#203b5b);
+  color:white;
+  border-radius:20px;
+  padding:32px 36px;
+  margin-bottom:25px;
+  box-shadow:var(--shadow);
+}
+
+.hero:after {
+  content:"✦";
+  position:absolute;
+  right:40px;
+  top:-35px;
+  font-size:190px;
+  color:rgba(234,216,179,.08);
+  pointer-events:none;
+}
+
+.hero small {
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:700;
+  margin:10px 0 5px;
+  line-height:1.05;
+}
+
+.hero p {
+  color:#d0d8e1;
+  font-size:12px;
+  line-height:1.8;
+  max-width:520px;
+  margin:10px 0 0;
+}
+
+.calendar-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.calendar-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:23px;
+}
+
+.calendar-heading h2 {
+  color:var(--navy);
+  font-size:16px;
+  font-weight:800;
+  margin:0;
+}
+
+.calendar-heading small {
+  display:block;
+  margin-top:7px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.gold-line {
+  height:3px;
+  width:38px;
+  background:var(--gold);
+  border-radius:5px;
+  margin-top:10px;
+}
+
+.month-navigation {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.month-navigation h2 {
+  min-width:145px;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;
+  text-transform:capitalize;
+}
+
+.nav-button {
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--navy);
+  font-size:17px;
+  transition:.2s;
+}
+
+.nav-button:hover {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.today-button {
+  border:1px solid #e6d9c1;
+  background:#f6f0e5;
+  color:#81663b;
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+
+.weekday {
+  text-align:center;
+  padding:10px 2px;
+  color:#84909e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.day {
+  min-height:83px;
+  border:1px solid #eceef0;
+  border-radius:10px;
+  padding:9px;
+  background:#fff;
+  color:var(--ink);
+  text-align:left;
+  position:relative;
+  transition:.18s;
+}
+
+.day:hover:not(.empty) {
+  border-color:var(--gold);
+  background:#fcfaf6;
+}
+
+.day.empty {
+  background:#f8f8f7;
+  cursor:default;
+  border-color:transparent;
+}
+
+.day.today {
+  border:1.5px solid var(--gold);
+  background:#fcfaf6;
+}
+
+.day.selected {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.day-number {
+  font-size:12px;
+  font-weight:800;
+}
+
+.day.selected .day-number { color:white; }
+
+.day.today .day-number { color:#997743; }
+
+.day.selected.today .day-number { color:var(--gold-light); }
+
+.event-markers {
+  display:flex;
+  gap:4px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+.event-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+.day.selected .event-dot { background:var(--gold-light); }
+
+.day-count {
+  display:block;
+  margin-top:6px;
+  font-size:9px;
+  font-weight:700;
+  color:var(--green);
+}
+
+.day.selected .day-count { color:var(--gold-light); }
+
+.legend {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:19px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.legend-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+.selected-section {
+  margin-top:23px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+.selected-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.selected-heading h2 {
+  color:var(--navy);
+  font-size:16px;
+  margin:0;
+  font-weight:800;
+}
+
+.selected-heading span {
+  font-size:10px;
+  color:#81663b;
+  background:#f4eee3;
+  padding:7px 10px;
+  border-radius:20px;
+  font-weight:800;
+}
+
+.event-card {
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:17px;
+  margin-top:12px;
+  background:#fff;
+  transition:.2s;
+}
+
+.event-card:hover {
+  box-shadow:0 8px 22px rgba(16,28,48,.06);
+  border-color:#d5c29e;
+}
+
+.event-card h3 {
+  margin:0 0 10px;
+  color:var(--navy);
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+}
+
+.event-type {
+  display:inline-block;
+  color:#81663b;
+  background:#f4eee3;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:9px;
+  font-weight:800;
+  margin-bottom:11px;
+}
+
+.event-info {
+  display:grid;
+  gap:8px;
+  color:#697484;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.event-info p { margin:0; }
+
+.empty-state {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+}
+
+.empty-icon {
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.empty-state strong {
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.empty-state p {
+  font-size:11px;
+  line-height:1.7;
+}
+
+.loading {
+  text-align:center;
+  padding:30px 10px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer {
+  text-align:center;
+  padding:30px 10px 10px;
+  color:#969ba4;
+  font-size:10px;
+}
+
+@media(max-width:900px) {
+  .sidebar { width:205px; }
+  .main { padding:25px 3%; }
+}
+
+@media(max-width:600px) {
+  .layout { display:block; }
+
+  .sidebar {
+    width:100%;
+    padding:13px 15px;
+    display:block;
+  }
+
+  .brand { padding:0 4px 12px; }
+  .brand-mark { width:36px; height:36px; }
+  .nav-title,.sidebar-bottom { display:none; }
+
+  .sidebar nav {
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+    padding-bottom:3px;
+  }
+
+  .nav-link {
+    flex-shrink:0;
+    padding:9px 11px;
+    font-size:10px;
+    margin:0;
+  }
+
+  .nav-icon { font-size:13px; width:auto; }
+
+  .main { padding:20px 12px; }
+
+  .topbar { margin-bottom:18px; }
+
+  .hero {
+    padding:25px 21px;
+    border-radius:15px;
+  }
+
+  .hero h1 { font-size:35px; }
+
+  .calendar-panel,.selected-section {
+    padding:17px 11px;
+    border-radius:14px;
+  }
+
+  .calendar-heading {
+    display:block;
+  }
+
+  .month-navigation {
+    justify-content:center;
+    margin-top:15px;
+    gap:7px;
+  }
+
+  .month-navigation h2 {
+    min-width:125px;
+    font-size:23px;
+  }
+
+  .nav-button {
+    width:34px;
+    height:34px;
+  }
+
+  .today-button {
+    padding:9px;
+  }
+
+  .calendar-grid { gap:3px; }
+
+  .weekday {
+    font-size:9px;
+    padding:8px 0;
+  }
+
+  .day {
+    min-height:58px;
+    padding:5px;
+    border-radius:7px;
+  }
+
+  .day-number { font-size:11px; }
+
+  .event-markers {
+    margin-top:8px;
+    gap:3px;
+  }
+
+  .event-dot {
+    width:5px;
+    height:5px;
+  }
+
+  .day-count { font-size:8px; }
 }
 </style>
 </head>
+
 <body>
+<div class="layout">
 
-<div class="container">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div class="brand-name">
+        GOSPEL CONNECT
+        <span>CHURCH MANAGEMENT</span>
+      </div>
+    </div>
 
-<header>
-  <h1>📅 Calendrier de l'église</h1>
-  <p>Retrouvez tous vos programmes et activités.</p>
-  <a href="./dashboard.html">← Retour au tableau de bord</a>
-</header>
+    <div class="nav-title">ESPACE ÉGLISE</div>
 
-<div class="card">
-  <div class="navigation">
-    <button id="precedent">←</button>
-    <h2 id="mois"></h2>
-    <button id="suivant">→</button>
-  </div>
+    <nav>
+      <a class="nav-link" href="./dashboard.html">
+        <span class="nav-icon">⌂</span> Tableau de bord
+      </a>
+      <a class="nav-link" href="./profil.html">
+        <span class="nav-icon">◉</span> Mon église
+      </a>
+      <a class="nav-link" href="./evenements.html">
+        <span class="nav-icon">▦</span> Événements
+      </a>
+      <a class="nav-link active" href="./calendrier.html">
+        <span class="nav-icon">▣</span> Calendrier
+      </a>
+      <a class="nav-link" href="./index.html">
+        <span class="nav-icon">✧</span> Studio d'affiches
+      </a>
+    </nav>
 
-  <div class="calendrier" id="calendrier"></div>
-  <p><span style="color:#16834b">●</span> Événement programmé</p>
-  <p id="message"></p>
-</div>
+    <div class="sidebar-bottom">
+      GOSPEL CONNECT<br>
+      L'organisation de votre église, autrement.
+    </div>
+  </aside>
 
-<div class="card">
-  <h2 id="titreJour">Événements du jour</h2>
-  <div id="evenementsJour">Chargement...</div>
-</div>
+  <main class="main">
 
+    <div class="topbar">
+      <div class="breadcrumb">
+        Espace église / <strong>Calendrier</strong>
+      </div>
+      <div class="top-label">VOTRE ESPACE PRIVÉ</div>
+    </div>
+
+    <section class="hero">
+      <small>Agenda & organisation</small>
+      <h1>Le temps de<br>vos rendez-vous.</h1>
+      <p>
+        Retrouvez en un coup d'œil les programmes de votre église.
+        Sélectionnez une date pour consulter les événements prévus.
+      </p>
+    </section>
+
+    <section class="calendar-panel">
+
+      <div class="calendar-heading">
+        <div>
+          <h2>Calendrier des programmes</h2>
+          <div class="gold-line"></div>
+          <small>Votre activité au fil des mois</small>
+        </div>
+
+        <div class="month-navigation">
+          <button class="nav-button" id="precedent"
+            type="button" aria-label="Mois précédent">‹</button>
+
+          <h2 id="mois"></h2>
+
+          <button class="nav-button" id="suivant"
+            type="button" aria-label="Mois suivant">›</button>
+
+          <button class="today-button" id="retourAujourdhui"
+            type="button">AUJOURD'HUI</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid" id="calendrier"></div>
+
+      <div class="legend">
+        <span class="legend-dot"></span>
+        Événement programmé
+      </div>
+    </section>
+
+    <section class="selected-section">
+      <div class="selected-heading">
+        <h2 id="titreJour">Événements du jour</h2>
+        <span id="nombreEvenements">0 PROGRAMME</span>
+      </div>
+
+      <div id="evenementsJour">
+        <div class="loading">Chargement des événements...</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Gospel Connect · Un espace numérique au service de l'Église.
+    </footer>
+
+  </main>
 </div>
 
 <script type="module">
@@ -137,11 +722,13 @@ import {
   orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const calendrier = document.getElementById("calendrier");
-const moisTitre = document.getElementById("mois");
-const listeJour = document.getElementById("evenementsJour");
-const titreJour = document.getElementById("titreJour");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
+
+const calendrier = $("calendrier");
+const moisTitre = $("mois");
+const listeJour = $("evenementsJour");
+const titreJour = $("titreJour");
+const nombreEvenements = $("nombreEvenements");
 
 const nomsMois = [
   "janvier", "février", "mars", "avril",
@@ -152,6 +739,7 @@ const nomsMois = [
 const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 const aujourdHui = new Date();
+
 let annee = aujourdHui.getFullYear();
 let mois = aujourdHui.getMonth();
 let dateSelectionnee = formatDate(aujourdHui);
@@ -162,7 +750,18 @@ function formatDate(date) {
   const a = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const j = String(date.getDate()).padStart(2, "0");
+
   return `${a}-${m}-${j}`;
+}
+
+function formaterDate(valeur) {
+  if (!valeur) return "Date non précisée";
+
+  const morceaux = valeur.split("-");
+
+  if (morceaux.length !== 3) return valeur;
+
+  return morceaux[2] + "/" + morceaux[1] + "/" + morceaux[0];
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -176,7 +775,8 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 async function chargerEvenements() {
-  listeJour.textContent = "Chargement des événements...";
+  listeJour.innerHTML =
+    '<div class="loading">Chargement des événements...</div>';
 
   try {
     const reference = collection(
@@ -206,45 +806,69 @@ function afficherCalendrier() {
 
   jours.forEach(jour => {
     const entete = document.createElement("div");
-    entete.className = "jour-semaine";
+    entete.className = "weekday";
     entete.textContent = jour;
     calendrier.appendChild(entete);
   });
 
   const premierJour = new Date(annee, mois, 1);
-  let decalage = (premierJour.getDay() + 6) % 7;
+  const decalage = (premierJour.getDay() + 6) % 7;
   const nombreJours = new Date(annee, mois + 1, 0).getDate();
 
   for (let i = 0; i < decalage; i++) {
     const vide = document.createElement("div");
-    vide.className = "case vide";
+    vide.className = "day empty";
     calendrier.appendChild(vide);
   }
 
   for (let jour = 1; jour <= nombreJours; jour++) {
-    const date = `${annee}-${String(mois + 1).padStart(2, "0")}-${String(jour).padStart(2, "0")}`;
+    const date =
+      `${annee}-${String(mois + 1).padStart(2, "0")}-${String(jour).padStart(2, "0")}`;
+
+    const evenementsDuJour = evenements.filter(e => e.date === date);
 
     const bloc = document.createElement("button");
-    bloc.className = "case";
+    bloc.className = "day";
     bloc.type = "button";
+    bloc.setAttribute("aria-label",
+      `${jour} ${nomsMois[mois]}${evenementsDuJour.length ? ", " + evenementsDuJour.length + " événement(s)" : ""}`
+    );
 
     if (date === formatDate(aujourdHui)) {
-      bloc.classList.add("aujourdhui");
+      bloc.classList.add("today");
     }
 
     if (date === dateSelectionnee) {
-      bloc.classList.add("selectionnee");
+      bloc.classList.add("selected");
+      bloc.setAttribute("aria-pressed", "true");
+    } else {
+      bloc.setAttribute("aria-pressed", "false");
     }
 
     const numero = document.createElement("span");
-    numero.className = "numero";
+    numero.className = "day-number";
     numero.textContent = jour;
     bloc.appendChild(numero);
 
-    if (evenements.some(e => e.date === date)) {
-      const point = document.createElement("span");
-      point.className = "point";
-      bloc.appendChild(point);
+    if (evenementsDuJour.length > 0) {
+      const marqueurs = document.createElement("div");
+      marqueurs.className = "event-markers";
+
+      for (let i = 0; i < Math.min(evenementsDuJour.length, 3); i++) {
+        const point = document.createElement("span");
+        point.className = "event-dot";
+        marqueurs.appendChild(point);
+      }
+
+      bloc.appendChild(marqueurs);
+
+      const compte = document.createElement("span");
+      compte.className = "day-count";
+      compte.textContent = evenementsDuJour.length > 1
+        ? evenementsDuJour.length + " événements"
+        : "1 événement";
+
+      bloc.appendChild(compte);
     }
 
     bloc.addEventListener("click", () => {
@@ -258,60 +882,109 @@ function afficherCalendrier() {
 }
 
 function afficherEvenementsJour() {
-  titreJour.textContent = "Événements du " + dateSelectionnee;
+  titreJour.textContent =
+    "Programmes du " + formaterDate(dateSelectionnee);
+
   listeJour.innerHTML = "";
 
   const duJour = evenements.filter(
     evenement => evenement.date === dateSelectionnee
   );
 
+  nombreEvenements.textContent =
+    duJour.length + (duJour.length > 1 ? " PROGRAMMES" : " PROGRAMME");
+
   if (duJour.length === 0) {
-    listeJour.textContent = "Aucun événement prévu à cette date.";
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+
+    const icon = document.createElement("div");
+    icon.className = "empty-icon";
+    icon.textContent = "▣";
+
+    const titre = document.createElement("strong");
+    titre.textContent = "Aucun événement prévu";
+
+    const texte = document.createElement("p");
+    texte.textContent =
+      "Aucun programme n'est enregistré pour cette date. Vous pouvez consulter une autre journée du calendrier.";
+
+    empty.append(icon, titre, texte);
+    listeJour.appendChild(empty);
     return;
   }
 
   duJour.forEach(evenement => {
-    const bloc = document.createElement("div");
-    bloc.className = "evenement";
+    const bloc = document.createElement("article");
+    bloc.className = "event-card";
+
+    const type = document.createElement("span");
+    type.className = "event-type";
+    type.textContent = evenement.type || "Événement";
 
     const titre = document.createElement("h3");
     titre.textContent = evenement.titre || "Sans titre";
 
-    const type = document.createElement("p");
-    type.textContent = evenement.type || "";
+    const infos = document.createElement("div");
+    infos.className = "event-info";
 
     const heure = document.createElement("p");
     heure.textContent = evenement.heure
-      ? "Heure : " + evenement.heure
-      : "Heure non précisée";
+      ? "◷ Heure : " + evenement.heure
+      : "◷ Heure non précisée";
 
     const invite = document.createElement("p");
-    invite.textContent = "Invité : " + (evenement.invite || "Non précisé");
+    invite.textContent =
+      "♙ Invité : " + (evenement.invite || "Non précisé");
 
     const lieu = document.createElement("p");
-    lieu.textContent = "Lieu : " + (evenement.lieu || "Non précisé");
+    lieu.textContent =
+      "⌖ Lieu : " + (evenement.lieu || "Non précisé");
 
-    bloc.append(titre, type, heure, invite, lieu);
+    infos.append(heure, invite, lieu);
+    bloc.append(type, titre, infos);
+
+    if (evenement.description) {
+      const description = document.createElement("p");
+      description.style.cssText =
+        "font-size:11px;line-height:1.7;color:#697484;margin:12px 0 0;border-top:1px solid #eee;padding-top:10px;";
+      description.textContent = evenement.description;
+      bloc.appendChild(description);
+    }
+
     listeJour.appendChild(bloc);
   });
 }
 
-document.getElementById("precedent").addEventListener("click", () => {
+$("precedent").addEventListener("click", () => {
   mois--;
+
   if (mois < 0) {
     mois = 11;
     annee--;
   }
+
   afficherCalendrier();
 });
 
-document.getElementById("suivant").addEventListener("click", () => {
+$("suivant").addEventListener("click", () => {
   mois++;
+
   if (mois > 11) {
     mois = 0;
     annee++;
   }
+
   afficherCalendrier();
+});
+
+$("retourAujourdhui").addEventListener("click", () => {
+  annee = aujourdHui.getFullYear();
+  mois = aujourdHui.getMonth();
+  dateSelectionnee = formatDate(aujourdHui);
+
+  afficherCalendrier();
+  afficherEvenementsJour();
 });
 </script>
 
