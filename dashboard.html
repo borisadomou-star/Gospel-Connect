@@ -2,205 +2,850 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tableau de bord - Gospel Connect</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c30">
+<title>Gospel Connect | Espace Premium</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      color: #222;
-    }
+<style>
+:root {
+  --navy: #101c30;
+  --navy2: #192b45;
+  --gold: #c6a467;
+  --gold-light: #ead8b3;
+  --bg: #f4f6f9;
+  --white: #ffffff;
+  --ink: #1b2b42;
+  --muted: #7d8999;
+  --line: #e8ecf1;
+  --shadow: 0 12px 35px rgba(20,35,55,.06);
+}
 
-    header {
-      background: #243b70;
-      color: white;
-      padding: 22px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-    }
+* { box-sizing: border-box; }
 
-    header h1 {
-      margin: 0 0 8px;
-    }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
 
-    .container {
-      max-width: 850px;
-      margin: auto;
-    }
+button, a { font: inherit; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
+.app {
+  min-height: 100vh;
+  display: flex;
+}
 
-    .card {
-      display: block;
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #243b70;
-      border: 1px solid #e1e5ed;
-    }
+/* SIDEBAR */
 
-    .card h3 {
-      margin-top: 0;
-    }
+.sidebar {
+  width: 255px;
+  min-height: 100vh;
+  background: var(--navy);
+  color: white;
+  padding: 27px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
 
-    .card p {
-      color: #666;
-      margin-bottom: 0;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 32px;
+  border-bottom: 1px solid #ffffff16;
+}
 
-    .card:hover {
-      border-color: #243b70;
-    }
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ead8b3,#b38a49);
+  color: var(--navy);
+  font-size: 24px;
+}
 
-    .profil {
-      border: 2px solid #243b70;
-    }
+.brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
 
-    button {
-      background: #b32626;
-      color: white;
-      border: none;
-      padding: 13px 20px;
-      border-radius: 8px;
-      margin-top: 25px;
-      font-size: 15px;
-      cursor: pointer;
-    }
+.brand-sub {
+  color: #aeb9c9;
+  font-size: 10px;
+  margin-top: 4px;
+}
 
-    #message {
-      margin: 20px 0;
-    }
-  </style>
+.nav-label {
+  margin: 30px 10px 12px;
+  color: #8492a7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin: 3px 0;
+  border-radius: 10px;
+  color: #c2cbd8;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-link .nav-icon {
+  width: 23px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: white;
+  background: #ffffff12;
+}
+
+.nav-link.active {
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(90deg,#c6a46720,transparent);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.sidebar-note {
+  border: 1px solid #ffffff18;
+  background: #ffffff09;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.sidebar-note strong {
+  color: var(--gold-light);
+  font-size: 11px;
+}
+
+.sidebar-note p {
+  color: #aeb9c9;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+
+/* MAIN */
+
+.main {
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 38px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topbar-label strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.account-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #f4ecdc;
+  color: #98743b;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.account-text strong {
+  display: block;
+  font-size: 11px;
+}
+
+.account-text small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.content {
+  max-width: 1450px;
+  margin: auto;
+  padding: 34px 38px 55px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 36px;
+  border-radius: 19px;
+  color: white;
+  background: linear-gradient(115deg,#101c30 0%,#203b5b 100%);
+  box-shadow: 0 15px 35px #14243a20;
+}
+
+.hero::after {
+  content: "✦";
+  position: absolute;
+  right: 35px;
+  top: -40px;
+  font-size: 190px;
+  color: #ffffff08;
+  pointer-events: none;
+}
+
+.hero-label {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(27px,4vw,39px);
+  margin: 0 0 12px;
+  line-height: 1.2;
+  max-width: 720px;
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+}
+
+.hero p {
+  color: #c6d0dd;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 570px;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 23px;
+  color: #d8dfeb;
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #79d6a2;
+  box-shadow: 0 0 9px #79d6a2;
+}
+
+/* SECTION */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 35px 0 19px;
+}
+
+.section-head h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 23px;
+  margin: 0;
+  color: var(--navy);
+}
+
+.section-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.section-tag {
+  background: #f1e9d9;
+  color: #91703b;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+/* MODULES */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 17px;
+}
+
+.card {
+  min-height: 188px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 5px 20px #162a4205;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #c6a46780;
+  box-shadow: var(--shadow);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f5f0e6;
+  color: #9b783e;
+  font-size: 21px;
+}
+
+.card-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f5f6f8;
+  color: #8290a1;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.card:hover .card-arrow {
+  background: var(--navy);
+  color: white;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 17px;
+  color: #9a7a43;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.card-footer span {
+  font-size: 13px;
+}
+
+.card.featured {
+  background: linear-gradient(145deg,#fff,#fcfaf6);
+  border-color: #e8dcc4;
+}
+
+.card.disabled {
+  background: #fafbfc;
+  border-style: dashed;
+  cursor: default;
+  box-shadow: none;
+}
+
+.card.disabled:hover {
+  transform: none;
+  border-color: var(--line);
+}
+
+.coming {
+  background: #eef0f3;
+  color: #7c8797;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 38px;
+  padding-top: 19px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #929cab;
+  font-size: 9px;
+}
+
+/* LOGOUT */
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #f0dede;
+  border-radius: 9px;
+  background: white;
+  color: #a64c4c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.logout:hover {
+  background: #fff5f5;
+}
+
+#message {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* TABLET */
+
+@media(max-width:1050px) {
+  .sidebar { width: 220px; }
+  .content { padding: 28px 25px 45px; }
+  .topbar { padding: 0 25px; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .app { display: block; }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 14px 17px;
+  }
+
+  .brand {
+    padding: 0;
+    border: 0;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-label,
+  .sidebar .nav-link,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .topbar {
+    height: 58px;
+    padding: 0 18px;
+  }
+
+  .topbar-label {
+    font-size: 10px;
+  }
+
+  .account-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .account-text strong { font-size: 10px; }
+  .account-text small { font-size: 8px; }
+
+  .content {
+    padding: 20px 15px 35px;
+  }
+
+  .hero {
+    padding: 26px 21px;
+    border-radius: 15px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero p {
+    font-size: 11px;
+  }
+
+  .hero::after {
+    right: 0;
+    top: -12px;
+    font-size: 120px;
+  }
+
+  .section-head {
+    margin: 27px 0 15px;
+  }
+
+  .section-head h2 {
+    font-size: 21px;
+  }
+
+  .section-head p {
+    font-size: 10px;
+  }
+
+  .section-tag {
+    font-size: 8px;
+    padding: 7px 9px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 160px;
+    padding: 18px;
+  }
+
+  .card-top {
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
+<div class="app">
 
-    <header>
-      <h1>Gospel Connect</h1>
-      <p>Bienvenue dans votre espace d'église.</p>
-      <h2 id="nomEglise">Chargement...</h2>
-    </header>
+  <aside class="sidebar">
 
-    <h2>Votre espace de gestion</h2>
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <div class="brand-name">GOSPEL CONNECT</div>
+        <div class="brand-sub">CHURCH MANAGEMENT</div>
+      </div>
+    </div>
 
-    <div id="message">Vérification de votre compte...</div>
+    <div class="nav-label">ESPACE PRINCIPAL</div>
 
-    <div class="grid" id="modules" style="display:none;">
+    <a class="nav-link active" href="./dashboard.html">
+      <span class="nav-icon">⌂</span>
+      Tableau de bord
+    </a>
 
-      <a class="card" href="./index.html">
-        <h3>🎨 Studio d'affiches</h3>
-        <p>Créez des affiches professionnelles pour vos événements.</p>
-      </a>
+    <a class="nav-link" href="./index.html">
+      <span class="nav-icon">✧</span>
+      Studio d'affiches
+    </a>
 
-      <a class="card profil" href="./profil.html">
-        <h3>🏛️ Profil de mon église</h3>
-        <p>Modifiez le nom, le logo, les contacts et les informations de votre église.</p>
-      </a>
+    <a class="nav-link" href="./evenements.html">
+      <span class="nav-icon">▦</span>
+      Événements
+    </a>
 
-      <a class="card" href="./evenements.html">
-  <h3>📅 Événements</h3>
-  <p>Créez, consultez et gérez les programmes et activités de votre église.</p>
-</a>
-      <a class="card" href="./calendrier.html">
-  <h3>🗓️ Calendrier</h3>
-  <p>Visualisez les événements de votre église par mois et par date.</p>
-</a>
+    <a class="nav-link" href="./calendrier.html">
+      <span class="nav-icon">▣</span>
+      Calendrier
+    </a>
 
-      <div class="card">
-        <h3>📷 Bibliothèque médias</h3>
-        <p>Retrouvez vos images et ressources. Bientôt disponible.</p>
+    <div class="nav-label">MON ÉGLISE</div>
+
+    <a class="nav-link" href="./profil.html">
+      <span class="nav-icon">♧</span>
+      Profil de l'église
+    </a>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <strong>GOSPEL CONNECT PREMIUM</strong>
+        <p>Un espace numérique conçu pour accompagner la communication et l'organisation de votre église.</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div class="topbar-label">
+        Votre espace / <strong>Tableau de bord</strong>
       </div>
 
-      <div class="card">
-        <h3>👥 Équipe</h3>
-        <p>Gestion des responsables et collaborateurs. Bientôt disponible.</p>
+      <div class="account">
+        <div class="account-avatar">✦</div>
+        <div class="account-text">
+          <strong>Administration</strong>
+          <small>Espace de votre église</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="hero">
+        <div class="hero-label">VOTRE UNIVERS GOSPEL CONNECT</div>
+
+        <h1>Bienvenue dans votre <span>espace d'église.</span></h1>
+
+        <p>
+          Un environnement centralisé pour organiser vos activités,
+          gérer vos événements et valoriser la communication de votre église.
+        </p>
+
+        <div class="hero-bottom">
+          <span class="status-dot"></span>
+          <span id="nomEglise">Chargement de votre église...</span>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>⚙️ Paramètres</h3>
-        <p>Paramètres de votre espace d'église. Bientôt disponible.</p>
+      <div id="message">Vérification de votre compte...</div>
+
+      <div id="modules" class="hidden">
+
+        <div class="section-head">
+          <div>
+            <h2>Votre espace de gestion</h2>
+            <p>Retrouvez vos outils et gérez vos activités.</p>
+          </div>
+          <div class="section-tag">VOTRE ESPACE</div>
+        </div>
+
+        <div class="grid">
+
+          <a class="card featured" href="./index.html">
+            <div class="card-top">
+              <div class="card-icon">✧</div>
+              <div class="card-arrow">↗</div>
+            </div>
+            <h3>Studio de création</h3>
+            <p>Concevez des affiches élégantes et professionnelles pour vos cultes et événements.</p>
+            <div class="card-footer">OUVRIR LE STUDIO <span>→</span></div>
+          </a>
+
+          <a class="card" href="./profil.html">
+            <div class="card-top">
+              <div class="card-icon">♧</div>
+              <div class="card-arrow">↗</div>
+            </div>
+            <h3>Profil de mon église</h3>
+            <p>Personnalisez les informations, les contacts et l'identité de votre église.</p>
+            <div class="card-footer">GÉRER MON PROFIL <span>→</span></div>
+          </a>
+
+          <a class="card" href="./evenements.html">
+            <div class="card-top">
+              <div class="card-icon">▦</div>
+              <div class="card-arrow">↗</div>
+            </div>
+            <h3>Événements</h3>
+            <p>Créez, consultez et gérez les programmes et activités de votre église.</p>
+            <div class="card-footer">GÉRER LES ÉVÉNEMENTS <span>→</span></div>
+          </a>
+
+          <a class="card" href="./calendrier.html">
+            <div class="card-top">
+              <div class="card-icon">▣</div>
+              <div class="card-arrow">↗</div>
+            </div>
+            <h3>Calendrier</h3>
+            <p>Visualisez vos événements et organisez vos activités par date et par mois.</p>
+            <div class="card-footer">OUVRIR LE CALENDRIER <span>→</span></div>
+          </a>
+
+          <div class="card disabled">
+            <div class="card-top">
+              <div class="card-icon">▧</div>
+              <span class="coming">À VENIR</span>
+            </div>
+            <h3>Bibliothèque médias</h3>
+            <p>Un espace pour centraliser vos images et ressources de communication.</p>
+          </div>
+
+          <div class="card disabled">
+            <div class="card-top">
+              <div class="card-icon">♙</div>
+              <span class="coming">À VENIR</span>
+            </div>
+            <h3>Gestion de l'équipe</h3>
+            <p>Un futur espace pour organiser les responsables et collaborateurs.</p>
+          </div>
+
+          <div class="card disabled">
+            <div class="card-top">
+              <div class="card-icon">⚙</div>
+              <span class="coming">À VENIR</span>
+            </div>
+            <h3>Paramètres</h3>
+            <p>Les paramètres et préférences de votre espace d'église.</p>
+          </div>
+
+        </div>
+
+        <div class="footer">
+          <span>GOSPEL CONNECT · ESPACE DE GESTION</span>
+          <span>Une vision numérique au service de l'église.</span>
+        </div>
+
+        <button id="deconnexion" class="logout" type="button">
+          ↪ &nbsp; Se déconnecter
+        </button>
+
       </div>
 
     </div>
+  </main>
 
-    <button id="deconnexion" style="display:none;">
-      Se déconnecter
-    </button>
+</div>
 
-  </div>
+<script type="module">
+import { auth, db } from "./firebase.js";
 
-  <script type="module">
-    import { auth, db } from "./firebase.js";
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    import {
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    import {
-      doc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const message = document.getElementById("message");
+const nomEglise = document.getElementById("nomEglise");
+const modules = document.getElementById("modules");
+const boutonDeconnexion = document.getElementById("deconnexion");
 
-    const message = document.getElementById("message");
-    const nomEglise = document.getElementById("nomEglise");
-    const modules = document.getElementById("modules");
-    const boutonDeconnexion = document.getElementById("deconnexion");
+onAuthStateChanged(auth, async (user) => {
 
-    onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("./connexion.html");
+    return;
+  }
 
-      if (!user) {
-        window.location.href = "./connexion.html";
-        return;
-      }
+  try {
+    const reference = doc(db, "churches", user.uid);
+    const resultat = await getDoc(reference);
 
-      try {
-        const reference = doc(db, "churches", user.uid);
-        const resultat = await getDoc(reference);
+    if (!resultat.exists()) {
+      message.textContent =
+        "Aucun espace d'église n'est associé à ce compte.";
+      return;
+    }
 
-        if (!resultat.exists()) {
-          message.textContent = "Aucun espace d'église n'est associé à ce compte.";
-          return;
-        }
+    const donnees = resultat.data();
 
-        const donnees = resultat.data();
+    nomEglise.textContent = donnees.name || "Mon église";
 
-        nomEglise.textContent = donnees.name || "Mon église";
+    message.classList.add("hidden");
+    modules.classList.remove("hidden");
 
-        message.textContent = "Votre espace est prêt.";
-        modules.style.display = "grid";
-        boutonDeconnexion.style.display = "inline-block";
+  } catch (erreur) {
+    console.error("Erreur de chargement :", erreur);
+    message.textContent =
+      "Impossible de charger votre espace. Vérifiez votre connexion.";
+  }
+});
 
-      } catch (erreur) {
-        message.textContent = "Impossible de charger votre espace. Vérifiez votre connexion.";
-        console.error(erreur);
-      }
-    });
+boutonDeconnexion.addEventListener("click", async () => {
 
-    boutonDeconnexion.addEventListener("click", async () => {
-      try {
-        await signOut(auth);
-        window.location.href = "./connexion.html";
-      } catch (erreur) {
-        message.textContent = "Erreur lors de la déconnexion.";
-      }
-    });
-  </script>
+  boutonDeconnexion.disabled = true;
+  boutonDeconnexion.textContent = "Déconnexion en cours...";
+
+  try {
+    await signOut(auth);
+    window.location.replace("./connexion.html");
+
+  } catch (erreur) {
+    console.error("Erreur de déconnexion :", erreur);
+    message.textContent = "Erreur lors de la déconnexion.";
+    boutonDeconnexion.disabled = false;
+    boutonDeconnexion.textContent = "↪ Se déconnecter";
+  }
+});
+</script>
 
 </body>
 </html>
