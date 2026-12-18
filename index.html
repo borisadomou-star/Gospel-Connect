@@ -4,35 +4,647 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#17152d">
-  <meta name="description" content="Studio de création d'affiches pour les églises.">
+  <meta name="theme-color" content="#101c30">
+  <meta name="description" content="Gospel Connect — Studio professionnel de création d'affiches pour les églises.">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
-  <title>Gospel Connect — Studio d'affiches</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <title>Gospel Connect — Studio créatif</title>
+
+  <style>
+    :root {
+      --navy: #101c30;
+      --navy2: #192b45;
+      --gold: #c6a467;
+      --gold-light: #ead8b3;
+      --ivory: #f7f5f0;
+      --white: #ffffff;
+      --ink: #20283a;
+      --muted: #7c8492;
+      --line: #e9e7e1;
+      --green: #2c8064;
+      --shadow: 0 18px 55px rgba(16,28,48,.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .topbar {
+      min-height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: var(--navy);
+      color: white;
+      border-bottom: 1px solid rgba(234,216,179,.18);
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 13px;
+      color: var(--gold-light);
+      font-size: 25px;
+      background: rgba(198,164,103,.09);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .brand-copy small {
+      display: block;
+      margin-top: 4px;
+      color: #b9c1cd;
+      font-size: 11px;
+    }
+
+    .prototype {
+      margin-left: auto;
+      padding: 8px 12px;
+      border: 1px solid rgba(198,164,103,.45);
+      border-radius: 30px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    #btnLogout {
+      margin-left: 10px;
+      padding: 10px 15px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 9px;
+      background: rgba(255,255,255,.08);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    #btnLogout:hover {
+      background: rgba(198,164,103,.2);
+      border-color: var(--gold);
+    }
+
+    .page-shell {
+      width: min(1440px, 92%);
+      margin: 0 auto;
+      padding: 42px 0 65px;
+    }
+
+    .intro {
+      position: relative;
+      overflow: hidden;
+      padding: 38px 42px;
+      margin-bottom: 30px;
+      border-radius: 20px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(198,164,103,.2), transparent 28%),
+        linear-gradient(115deg, #101c30, #203b5b);
+      box-shadow: var(--shadow);
+    }
+
+    .intro::after {
+      content: "✦";
+      position: absolute;
+      right: 7%;
+      top: 0;
+      color: rgba(234,216,179,.12);
+      font-size: 150px;
+      line-height: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .intro h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.16;
+      font-weight: 700;
+    }
+
+    .intro h1 span { color: var(--gold-light); }
+
+    .intro > p:last-child {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 15px 0 0;
+      color: #d0d6df;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .88fr);
+      align-items: start;
+      gap: 25px;
+    }
+
+    .panel, .preview-panel {
+      min-width: 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 4px 0 23px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading > span {
+      width: 37px;
+      height: 37px;
+      flex: 0 0 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #f4efe4;
+      color: #967644;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .panel > label:not(.upload) {
+      display: block;
+      margin-bottom: 17px;
+      color: #364153;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .panel input:not([type="radio"]):not([type="file"]),
+    .panel select,
+    .panel textarea {
+      width: 100%;
+      display: block;
+      margin-top: 8px;
+      padding: 12px 13px;
+      border: 1px solid #e2e4e8;
+      border-radius: 9px;
+      outline: none;
+      background: #fbfcfd;
+      color: var(--ink);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .panel input:focus,
+    .panel select:focus,
+    .panel textarea:focus {
+      border-color: var(--gold);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(198,164,103,.12);
+    }
+
+    .panel textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .panel label small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .two-cols label {
+      display: block;
+      margin-bottom: 17px;
+      color: #364153;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .photo-heading { margin-top: 32px; }
+
+    .upload {
+      min-height: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 20px;
+      border: 1px dashed #c9b58e;
+      border-radius: 12px;
+      background: #fcfaf6;
+      color: var(--navy);
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .upload:hover {
+      border-color: var(--gold);
+      background: #f8f3e9;
+    }
+
+    .upload input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .upload-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eee5d4;
+      color: #8b6b36;
+      font-size: 22px;
+    }
+
+    .upload strong { font-size: 12px; }
+    .upload small { color: var(--muted); font-size: 10px; }
+
+    .photo-names {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .styles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .style-option {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid #e7e7e7;
+      border-radius: 11px;
+      background: #fff;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .style-option:has(input:checked) {
+      border-color: var(--gold);
+      background: #fcfaf6;
+      box-shadow: 0 0 0 2px rgba(198,164,103,.12);
+    }
+
+    .style-option input {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      accent-color: #9b7940;
+    }
+
+    .swatch {
+      height: 42px;
+      display: block;
+      border-radius: 7px;
+    }
+
+    .swatch.royal {
+      background: linear-gradient(135deg, #251342, #8a5a9c, #d5b66d);
+    }
+
+    .swatch.light {
+      background: linear-gradient(135deg, #f8f4e9, #d9d1c0, #a7b5c4);
+    }
+
+    .swatch.night {
+      background: linear-gradient(135deg, #0b1b31, #31506a, #b97850);
+    }
+
+    .style-option b {
+      color: var(--navy);
+      font-size: 11px;
+    }
+
+    .style-option small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .primary {
+      width: 100%;
+      min-height: 49px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(105deg, #b38c4d, #d5b77e);
+      color: #172238;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(179,140,77,.2);
+      transition: .2s;
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(179,140,77,.28);
+    }
+
+    .primary span { font-size: 18px; }
+
+    .notice {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .preview-panel {
+      position: sticky;
+      top: 20px;
+      padding: 25px;
+      background: #fff;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .preview-head .eyebrow { margin-bottom: 6px; }
+
+    .preview-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+    }
+
+    .format-tag {
+      padding: 7px 10px;
+      border: 1px solid #e8dfcf;
+      border-radius: 30px;
+      color: #8c7041;
+      background: #fbf8f1;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      max-width: 510px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #eceef1;
+      box-shadow: 0 12px 35px rgba(16,28,48,.16);
+    }
+
+    #poster {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .preview-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .preview-actions button {
+      min-height: 43px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .secondary {
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: white;
+    }
+
+    .secondary:hover { background: var(--navy2); }
+
+    .ghost {
+      border: 1px solid #dedfe3;
+      background: white;
+      color: #4c5666;
+    }
+
+    .ghost:hover {
+      border-color: var(--gold);
+      color: #8b6b36;
+    }
+
+    .preview-tip {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer {
+      padding: 22px 15px;
+      border-top: 1px solid #e9e5dc;
+      color: #818895;
+      background: #f1efe9;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+      .canvas-wrap { max-width: 460px; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        min-height: 70px;
+        padding: 10px 4%;
+        gap: 9px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 21px;
+      }
+
+      .brand-copy strong {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .brand-copy small { font-size: 9px; }
+
+      .prototype { display: none; }
+
+      #btnLogout {
+        margin-left: auto;
+        padding: 8px 10px;
+        font-size: 10px;
+      }
+
+      .page-shell {
+        width: 94%;
+        padding-top: 20px;
+      }
+
+      .intro {
+        padding: 27px 22px;
+        border-radius: 15px;
+      }
+
+      .intro h1 { font-size: 32px; }
+
+      .intro > p:last-child { font-size: 12px; }
+
+      .panel, .preview-panel {
+        padding: 19px 15px;
+        border-radius: 14px;
+      }
+
+      .section-heading h2 { font-size: 18px; }
+
+      .section-heading p { font-size: 10px; }
+
+      .styles { gap: 6px; }
+
+      .style-option { padding: 8px 6px; }
+
+      .swatch { height: 34px; }
+
+      .style-option b { font-size: 10px; }
+
+      .style-option small { font-size: 8px; }
+
+      .preview-actions { grid-template-columns: 1fr; }
+
+      .two-cols { gap: 9px; }
+    }
+  </style>
 </head>
 
 <body>
+
   <header class="topbar">
     <div class="brand-mark">✦</div>
-    <div>
+
+    <div class="brand-copy">
       <strong>CHURCH CREATIVE STUDIO</strong>
       <small>Le studio de communication de votre église</small>
     </div>
+
     <span class="prototype">GOSPEL CONNECT</span>
-    <button id="btnLogout" type="button"
-      style="margin-left:auto;padding:9px 14px;border:0;border-radius:8px;background:#e8e4f5;color:#17152d;font-weight:bold;cursor:pointer;">
+
+    <button id="btnLogout" type="button">
       Déconnexion
     </button>
   </header>
 
-  <main class="layout">
+  <main class="page-shell">
+
     <section class="intro">
-      <p class="eyebrow">VOTRE COMMUNICATION, SIMPLIFIÉE</p>
-      <h1>Créez une affiche<br><span>en quelques minutes.</span></h1>
-      <p>Renseignez les informations de votre activité, ajoutez vos photos et choisissez un style. Votre visuel est généré automatiquement.</p>
+      <p class="eyebrow">VOTRE COMMUNICATION, NOTRE INSPIRATION</p>
+
+      <h1>
+        Donnez de l'éclat<br>
+        <span>à vos événements.</span>
+      </h1>
+
+      <p>
+        Créez des affiches professionnelles pour vos cultes,
+        conférences, veillées et programmes spéciaux.
+        Renseignez vos informations, ajoutez vos photos
+        et laissez votre créativité s'exprimer.
+      </p>
     </section>
 
     <section class="workspace">
+
       <form id="posterForm" class="panel">
 
         <div class="section-heading">
@@ -78,8 +690,15 @@
         </label>
 
         <div class="two-cols">
-          <label>Date<input id="date" type="date" required></label>
-          <label>Heure<input id="time" type="time" value="09:00"></label>
+          <label>
+            Date
+            <input id="date" type="date" required>
+          </label>
+
+          <label>
+            Heure
+            <input id="time" type="time" value="09:00">
+          </label>
         </div>
 
         <label>
@@ -100,7 +719,7 @@
         <div class="section-heading photo-heading">
           <span>02</span>
           <div>
-            <h2>Photos</h2>
+            <h2>Vos photos</h2>
             <p>Ajoutez une photo du prédicateur ou de l'événement.</p>
           </div>
         </div>
@@ -112,17 +731,20 @@
           <small>JPG ou PNG • Sélection depuis votre téléphone</small>
         </label>
 
-        <div id="photoNames" class="photo-names">Aucune photo sélectionnée.</div>
+        <div id="photoNames" class="photo-names">
+          Aucune photo sélectionnée.
+        </div>
 
         <div class="section-heading photo-heading">
           <span>03</span>
           <div>
-            <h2>Style graphique</h2>
-            <p>Choisissez une direction artistique.</p>
+            <h2>Direction artistique</h2>
+            <p>Choisissez le style qui correspond à votre programme.</p>
           </div>
         </div>
 
         <div class="styles">
+
           <label class="style-option">
             <input type="radio" name="style" value="royal" checked>
             <span class="swatch royal"></span>
@@ -143,6 +765,7 @@
             <b>Impact</b>
             <small>Bleu nuit & cuivre</small>
           </label>
+
         </div>
 
         <button class="primary" type="submit">
@@ -150,38 +773,57 @@
         </button>
 
         <p class="notice">
-          Les visuels sont composés automatiquement à partir de modèles graphiques.
+          Votre visuel est composé automatiquement à partir
+          des modèles graphiques du studio.
         </p>
+
       </form>
 
       <section class="preview-panel">
+
         <div class="preview-head">
           <div>
-            <p class="eyebrow">APERÇU EN DIRECT</p>
-            <h2>Votre affiche</h2>
+            <p class="eyebrow">ESPACE DE VISUALISATION</p>
+            <h2>Votre création</h2>
           </div>
+
           <span class="format-tag">PORTRAIT 4:5</span>
         </div>
 
         <div class="canvas-wrap">
-          <canvas id="poster" width="1080" height="1350" aria-label="Aperçu de l'affiche générée"></canvas>
+          <canvas
+            id="poster"
+            width="1080"
+            height="1350"
+            aria-label="Aperçu de l'affiche générée">
+          </canvas>
         </div>
 
         <div class="preview-actions">
-          <button id="download" class="secondary" type="button">↓ Télécharger l'affiche</button>
-          <button id="regenerate" class="ghost" type="button">Actualiser l'aperçu</button>
+          <button id="download" class="secondary" type="button">
+            ↓ Télécharger l'affiche
+          </button>
+
+          <button id="regenerate" class="ghost" type="button">
+            Actualiser l'aperçu
+          </button>
         </div>
 
         <p class="preview-tip">
-          Vérifiez la date, l'heure et les coordonnées avant de partager votre affiche.
+          Vérifiez la date, l'heure et les coordonnées avant
+          de partager votre affiche.
         </p>
+
       </section>
+
     </section>
   </main>
 
-  <footer>GOSPEL CONNECT · Studio de création d'affiches</footer>
+  <footer>
+    GOSPEL CONNECT · STUDIO DE CRÉATION · L'EXCELLENCE AU SERVICE DE L'ÉGLISE
+  </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 
   <script type="module">
     import { auth, db } from "./firebase.js";
@@ -204,7 +846,6 @@
     const eventMessage = document.getElementById("eventMessage");
     const btnLogout = document.getElementById("btnLogout");
 
-    // Déconnexion Firebase
     btnLogout.addEventListener("click", async () => {
       btnLogout.disabled = true;
       btnLogout.textContent = "Déconnexion...";
@@ -224,153 +865,4 @@
       category: document.getElementById("category"),
       theme: document.getElementById("theme"),
       date: document.getElementById("date"),
-      time: document.getElementById("time"),
-      preacher: document.getElementById("preacher"),
-      place: document.getElementById("place"),
-      extra: document.getElementById("extra"),
-      church: document.getElementById("church")
-    };
-
-    let evenements = [];
-
-    onAuthStateChanged(auth, async (user) => {
-
-      if (!user) {
-        window.location.replace("./connexion.html");
-        return;
-      }
-
-      eventSelect.disabled = true;
-      eventMessage.textContent = "Récupération de vos événements...";
-
-      try {
-        const profilRef = doc(db, "churches", user.uid);
-        const profilSnap = await getDoc(profilRef);
-
-        if (profilSnap.exists()) {
-          const profil = profilSnap.data();
-
-          if (!champs.church.value.trim() && profil.name) {
-            champs.church.value = profil.name;
-            champs.church.dispatchEvent(
-              new Event("input", { bubbles: true })
-            );
-          }
-        }
-
-        const reference = collection(
-          db,
-          "churches",
-          user.uid,
-          "evenements"
-        );
-
-        const requete = query(reference, orderBy("date", "asc"));
-        const resultat = await getDocs(requete);
-
-        evenements = resultat.docs.map(element => ({
-          id: element.id,
-          ...element.data()
-        }));
-
-        eventSelect.innerHTML = "";
-
-        const optionInitiale = document.createElement("option");
-        optionInitiale.value = "";
-        optionInitiale.textContent = "-- Sélectionner un événement --";
-        eventSelect.appendChild(optionInitiale);
-
-        if (evenements.length === 0) {
-          eventMessage.textContent =
-            "Aucun événement enregistré. Vous pouvez remplir le formulaire manuellement.";
-          return;
-        }
-
-        evenements.forEach(evenement => {
-          const option = document.createElement("option");
-          option.value = evenement.id;
-          option.textContent =
-            (evenement.date || "Date non précisée") +
-            " — " +
-            (evenement.titre || "Événement sans titre");
-
-          eventSelect.appendChild(option);
-        });
-
-        eventMessage.textContent =
-          evenements.length + " événement(s) disponible(s).";
-
-      } catch (erreur) {
-        console.error("Erreur événements :", erreur);
-        eventMessage.textContent =
-          "Impossible de charger les événements. Vérifiez votre connexion.";
-      } finally {
-        eventSelect.disabled = false;
-      }
-    });
-
-    function choisirCategorie(type) {
-      const correspondances = {
-        "Culte spécial": "Culte dominical",
-        "Évangélisation": "Campagne d'évangélisation",
-        "Autre": "Autre programme"
-      };
-
-      const valeur = correspondances[type] || type;
-
-      const optionExistante = Array.from(
-        champs.category.options
-      ).find(option => option.value === valeur);
-
-      if (optionExistante) {
-        champs.category.value = valeur;
-      } else if (type) {
-        const nouvelleOption = document.createElement("option");
-        nouvelleOption.value = type;
-        nouvelleOption.textContent = type;
-        champs.category.appendChild(nouvelleOption);
-        champs.category.value = type;
-      }
-    }
-
-    eventSelect.addEventListener("change", () => {
-      const evenement = evenements.find(
-        element => element.id === eventSelect.value
-      );
-
-      if (!evenement) return;
-
-      choisirCategorie(evenement.type || "");
-
-      champs.theme.value = evenement.titre || "";
-      champs.date.value = evenement.date || "";
-      champs.time.value = evenement.heure || "";
-      champs.preacher.value = evenement.invite || "";
-      champs.place.value = evenement.lieu || "";
-      champs.extra.value = evenement.description || "";
-
-      const posterForm = document.getElementById("posterForm");
-
-      posterForm.dispatchEvent(
-        new Event("input", { bubbles: true })
-      );
-
-      posterForm.dispatchEvent(
-        new Event("change", { bubbles: true })
-      );
-
-      eventMessage.textContent =
-        "Les informations de l'événement ont été ajoutées à votre affiche.";
-    });
-  </script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () =>
-        navigator.serviceWorker.register("./sw.js").catch(() => {})
-      );
-    }
-  </script>
-
-</body>
-</html>
+      time: document.getElementB
