@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <title>Gospel Connect — Studio d'affiches</title>
 </head>
+
 <body>
   <header class="topbar">
     <div class="brand-mark">✦</div>
@@ -145,7 +146,7 @@
         </button>
 
         <p class="notice">
-          Prototype : les visuels sont composés automatiquement à partir de modèles graphiques. La génération par IA sera intégrée dans une prochaine étape.
+          Les visuels sont composés automatiquement à partir de modèles graphiques.
         </p>
       </form>
 
@@ -168,7 +169,7 @@
         </div>
 
         <p class="preview-tip">
-          Conseil : vérifiez soigneusement la date, l'heure et les coordonnées avant de partager votre affiche.
+          Vérifiez la date, l'heure et les coordonnées avant de partager votre affiche.
         </p>
       </section>
     </section>
@@ -176,9 +177,8 @@
 
   <footer>GOSPEL CONNECT · Studio de création d'affiches</footer>
 
-  <!-- Générateur d'affiches -->
-  <script src="app.js?v=4"></script>
-  <!-- Liaison Firebase -->
+  <script src="app.js?v=5"></script>
+
   <script type="module">
     import { auth, db } from "./firebase.js";
 
@@ -212,9 +212,9 @@
     let evenements = [];
 
     onAuthStateChanged(auth, async (user) => {
+
       if (!user) {
-        eventMessage.textContent =
-          "Connectez-vous à votre espace d'église pour retrouver vos événements.";
+        window.location.replace("./connexion.html");
         return;
       }
 
@@ -327,11 +327,13 @@
       champs.place.value = evenement.lieu || "";
       champs.extra.value = evenement.description || "";
 
-      document.getElementById("posterForm").dispatchEvent(
+      const posterForm = document.getElementById("posterForm");
+
+      posterForm.dispatchEvent(
         new Event("input", { bubbles: true })
       );
 
-      document.getElementById("posterForm").dispatchEvent(
+      posterForm.dispatchEvent(
         new Event("change", { bubbles: true })
       );
 
@@ -347,5 +349,6 @@
       );
     }
   </script>
+
 </body>
 </html>
