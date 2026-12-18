@@ -19,6 +19,10 @@
       <small>Le studio de communication de votre église</small>
     </div>
     <span class="prototype">GOSPEL CONNECT</span>
+    <button id="btnLogout" type="button"
+      style="margin-left:auto;padding:9px 14px;border:0;border-radius:8px;background:#e8e4f5;color:#17152d;font-weight:bold;cursor:pointer;">
+      Déconnexion
+    </button>
   </header>
 
   <main class="layout">
@@ -183,7 +187,8 @@
     import { auth, db } from "./firebase.js";
 
     import {
-      onAuthStateChanged
+      onAuthStateChanged,
+      signOut
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
     import {
@@ -197,6 +202,23 @@
 
     const eventSelect = document.getElementById("eventSelect");
     const eventMessage = document.getElementById("eventMessage");
+    const btnLogout = document.getElementById("btnLogout");
+
+    // Déconnexion Firebase
+    btnLogout.addEventListener("click", async () => {
+      btnLogout.disabled = true;
+      btnLogout.textContent = "Déconnexion...";
+
+      try {
+        await signOut(auth);
+        window.location.replace("./connexion.html");
+      } catch (erreur) {
+        console.error("Erreur de déconnexion :", erreur);
+        alert("La déconnexion a échoué. Vérifiez votre connexion Internet.");
+        btnLogout.disabled = false;
+        btnLogout.textContent = "Déconnexion";
+      }
+    });
 
     const champs = {
       category: document.getElementById("category"),
