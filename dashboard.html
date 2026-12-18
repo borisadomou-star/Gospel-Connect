@@ -9,32 +9,40 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --navy: #101c30;
-  --navy2: #192b45;
+  --navy2: #203b5b;
   --gold: #c6a467;
   --gold-light: #ead8b3;
   --bg: #f4f6f9;
-  --white: #ffffff;
+  --white: #fff;
   --ink: #1b2b42;
   --muted: #7d8999;
   --line: #e8ecf1;
   --shadow: 0 12px 35px rgba(20,35,55,.06);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', Arial, sans-serif;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -.15px;
+  -webkit-font-smoothing: antialiased;
 }
 
-button, a { font: inherit; }
+button, a {
+  font: inherit;
+}
+
+/* STRUCTURE */
 
 .app {
   min-height: 100vh;
@@ -76,13 +84,15 @@ button, a { font: inherit; }
 .brand-name {
   font-size: 14px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 .brand-sub {
   color: #aeb9c9;
-  font-size: 10px;
+  font-size: 9px;
   margin-top: 4px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
 }
 
 .nav-label {
@@ -138,13 +148,14 @@ button, a { font: inherit; }
 
 .sidebar-note strong {
   color: var(--gold-light);
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
 }
 
 .sidebar-note p {
   color: #aeb9c9;
   font-size: 10px;
-  line-height: 1.6;
+  line-height: 1.8;
   margin: 7px 0 0;
 }
 
@@ -166,13 +177,13 @@ button, a { font: inherit; }
 }
 
 .topbar-label {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 .topbar-label strong {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .account {
@@ -215,7 +226,7 @@ button, a { font: inherit; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 34px 36px;
+  padding: 38px 36px;
   border-radius: 19px;
   color: white;
   background: linear-gradient(115deg,#101c30 0%,#203b5b 100%);
@@ -242,10 +253,12 @@ button, a { font: inherit; }
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(27px,4vw,39px);
-  margin: 0 0 12px;
-  line-height: 1.2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(38px,5vw,55px);
+  font-weight: 700;
+  letter-spacing: -.7px;
+  line-height: 1.05;
+  margin: 0 0 14px;
   max-width: 720px;
 }
 
@@ -256,7 +269,7 @@ button, a { font: inherit; }
 .hero p {
   color: #c6d0dd;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.9;
   margin: 0;
   max-width: 570px;
 }
@@ -265,7 +278,7 @@ button, a { font: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 23px;
+  margin-top: 24px;
   color: #d8dfeb;
   font-size: 10px;
 }
@@ -285,20 +298,23 @@ button, a { font: inherit; }
   justify-content: space-between;
   align-items: end;
   gap: 15px;
-  margin: 35px 0 19px;
+  margin: 37px 0 19px;
 }
 
 .section-head h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 23px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.5px;
   margin: 0;
   color: var(--navy);
 }
 
 .section-head p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 11px;
+  line-height: 1.8;
 }
 
 .section-tag {
@@ -308,10 +324,10 @@ button, a { font: inherit; }
   padding: 8px 12px;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .8px;
+  letter-spacing: 1.2px;
 }
 
-/* MODULES */
+/* MODULE CARDS */
 
 .grid {
   display: grid;
@@ -376,15 +392,20 @@ button, a { font: inherit; }
 }
 
 .card h3 {
+  font-family: 'Manrope', sans-serif;
   font-size: 14px;
-  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  margin: 0 0 9px;
   color: var(--navy);
 }
 
 .card p {
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.7;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0;
   margin: 0;
 }
 
@@ -397,7 +418,7 @@ button, a { font: inherit; }
   color: #9a7a43;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .5px;
+  letter-spacing: 1.2px;
 }
 
 .card-footer span {
@@ -441,6 +462,8 @@ button, a { font: inherit; }
   gap: 12px;
   color: #929cab;
   font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
 }
 
 /* LOGOUT */
@@ -449,11 +472,13 @@ button, a { font: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 13px;
+  padding: 11px 15px;
+  margin-top: 22px;
   border: 1px solid #f0dede;
   border-radius: 9px;
   background: white;
   color: #a64c4c;
+  font-family: 'Manrope', sans-serif;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -462,6 +487,11 @@ button, a { font: inherit; }
 
 .logout:hover {
   background: #fff5f5;
+}
+
+.logout:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 #message {
@@ -474,19 +504,32 @@ button, a { font: inherit; }
   display: none !important;
 }
 
-/* TABLET */
+/* RESPONSIVE TABLET */
 
 @media(max-width:1050px) {
-  .sidebar { width: 220px; }
-  .content { padding: 28px 25px 45px; }
-  .topbar { padding: 0 25px; }
-  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sidebar {
+    width: 220px;
+  }
+
+  .content {
+    padding: 28px 25px 45px;
+  }
+
+  .topbar {
+    padding: 0 25px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
 }
 
-/* MOBILE */
+/* RESPONSIVE MOBILE */
 
 @media(max-width:650px) {
-  .app { display: block; }
+  .app {
+    display: block;
+  }
 
   .sidebar {
     width: 100%;
@@ -525,20 +568,25 @@ button, a { font: inherit; }
     height: 32px;
   }
 
-  .account-text strong { font-size: 10px; }
-  .account-text small { font-size: 8px; }
+  .account-text strong {
+    font-size: 10px;
+  }
+
+  .account-text small {
+    font-size: 8px;
+  }
 
   .content {
     padding: 20px 15px 35px;
   }
 
   .hero {
-    padding: 26px 21px;
+    padding: 29px 21px;
     border-radius: 15px;
   }
 
   .hero h1 {
-    font-size: 29px;
+    font-size: 39px;
   }
 
   .hero p {
@@ -552,11 +600,11 @@ button, a { font: inherit; }
   }
 
   .section-head {
-    margin: 27px 0 15px;
+    margin: 28px 0 15px;
   }
 
   .section-head h2 {
-    font-size: 21px;
+    font-size: 29px;
   }
 
   .section-head p {
@@ -575,11 +623,11 @@ button, a { font: inherit; }
 
   .card {
     min-height: 160px;
-    padding: 18px;
+    padding: 19px;
   }
 
   .card-top {
-    margin-bottom: 14px;
+    margin-bottom: 15px;
   }
 
   .card-icon {
@@ -587,9 +635,18 @@ button, a { font: inherit; }
     height: 41px;
   }
 
+  .card h3 {
+    font-size: 14px;
+  }
+
+  .card p {
+    font-size: 11px;
+  }
+
   .footer {
     flex-direction: column;
     text-align: center;
+    line-height: 1.8;
   }
 }
 </style>
