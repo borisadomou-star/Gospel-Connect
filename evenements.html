@@ -4,134 +4,653 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Événements - Gospel Connect</title>
+<meta name="theme-color" content="#101c30">
+<meta name="description" content="Gestion des événements de votre église avec Gospel Connect.">
+<title>Événements | Gospel Connect</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
+:root {
+  --navy:#101c30;
+  --navy2:#1b304b;
+  --gold:#c6a467;
+  --gold-light:#ead8b3;
+  --ivory:#f7f5f0;
+  --white:#fff;
+  --ink:#202b3a;
+  --muted:#7b8491;
+  --line:#e8e7e2;
+  --green:#237653;
+  --red:#b43b42;
+  --shadow:0 14px 40px rgba(16,28,48,.07);
+}
+
+* { box-sizing:border-box; }
+
 body {
-  margin: 0;
-  padding: 18px;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #222;
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
 }
-.container { max-width: 750px; margin: auto; }
-header {
-  background: #243b70;
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
+
+button,input,textarea,select { font:inherit; }
+
+button { cursor:pointer; }
+
+.layout {
+  min-height:100vh;
+  display:flex;
 }
-.card {
-  background: white;
-  padding: 20px;
-  margin-top: 18px;
-  border-radius: 12px;
+
+.sidebar {
+  width:245px;
+  background:var(--navy);
+  color:white;
+  padding:30px 19px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
 }
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 8px 34px;
+}
+
+.brand-mark {
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;
+}
+
+.brand-name {
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.brand-name span {
+  display:block;
+  font-size:9px;
+  color:var(--gold-light);
+  letter-spacing:2px;
+  margin-top:3px;
+}
+
+.nav-title {
+  color:#8290a2;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  padding:12px 12px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  margin:3px 0;
+  color:#c4ccd6;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  border-radius:10px;
+  transition:.2s;
+}
+
+.nav-link:hover,.nav-link.active {
+  background:rgba(198,164,103,.15);
+  color:var(--gold-light);
+}
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:18px 10px 0;
+  border-top:1px solid rgba(255,255,255,.12);
+  color:#9ba7b5;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:30px 4.5%;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.breadcrumb {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+.breadcrumb strong { color:var(--navy); }
+
+.top-label {
+  background:#eee8dc;
+  color:#81663b;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(115deg,#101c30,#203b5b);
+  color:white;
+  border-radius:20px;
+  padding:34px 36px;
+  margin-bottom:26px;
+  box-shadow:var(--shadow);
+}
+
+.hero:after {
+  content:"✦";
+  position:absolute;
+  right:40px;
+  top:-35px;
+  font-size:190px;
+  color:rgba(234,216,179,.08);
+  pointer-events:none;
+}
+
+.hero small {
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:700;
+  margin:10px 0 5px;
+  line-height:1.05;
+}
+
+.hero p {
+  color:#d0d8e1;
+  font-size:12px;
+  line-height:1.8;
+  max-width:500px;
+  margin:10px 0 0;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);
+  gap:22px;
+  align-items:start;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.panel-heading h2 {
+  font-size:16px;
+  color:var(--navy);
+  margin:0;
+  font-weight:800;
+}
+
+.panel-heading small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.gold-line {
+  height:3px;
+  width:38px;
+  background:var(--gold);
+  border-radius:5px;
+  margin-top:10px;
+}
+
+.field { margin-bottom:16px; }
+
 label {
-  display: block;
-  margin-top: 13px;
-  font-weight: bold;
+  display:block;
+  color:#344052;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:7px;
 }
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
+
+input,select,textarea {
+  width:100%;
+  border:1px solid #e3e5e8;
+  background:#fbfbfa;
+  border-radius:9px;
+  padding:12px 13px;
+  color:var(--ink);
+  outline:none;
+  font-size:12px;
+  transition:.2s;
 }
-textarea { min-height: 85px; }
-button {
-  padding: 12px;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  margin-right: 6px;
-  margin-top: 10px;
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--gold);
+  background:white;
+  box-shadow:0 0 0 3px rgba(198,164,103,.12);
 }
-.submit {
-  width: 100%;
-  margin-top: 20px;
-  background: #243b70;
-  color: white;
-  font-size: 16px;
+
+textarea {
+  resize:vertical;
+  min-height:105px;
+  line-height:1.6;
 }
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.primary-btn {
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:white;
+  border-radius:9px;
+  padding:14px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+
+.primary-btn:hover {
+  background:var(--navy2);
+  transform:translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+  transform:none;
+}
+
+.cancel-btn {
+  width:100%;
+  margin-top:9px;
+  border:1px solid #ddd;
+  background:#f4f4f4;
+  color:#596273;
+  padding:12px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:700;
+}
+
+#message {
+  font-size:11px;
+  line-height:1.6;
+  margin:14px 0 0;
+}
+
+.events-panel { min-height:300px; }
+
 .event {
-  border: 1px solid #ddd;
-  border-radius: 9px;
-  padding: 15px;
-  margin-top: 12px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px;
+  margin-bottom:13px;
+  transition:.2s;
+  background:#fff;
 }
-.event h3 { color: #243b70; }
-.delete { background: #b32626; color: white; }
-.edit { background: #176b45; color: white; }
-.cancel { background: #777; color: white; }
-.back { color: white; }
-#message { margin-top: 12px; }
+
+.event:hover {
+  border-color:#d5c29e;
+  box-shadow:0 8px 22px rgba(16,28,48,.06);
+}
+
+.event-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.event-type {
+  display:inline-block;
+  color:#81663b;
+  background:#f4eee3;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:9px;
+  font-weight:800;
+}
+
+.event h3 {
+  color:var(--navy);
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  margin:12px 0 10px;
+  line-height:1.15;
+}
+
+.event-details {
+  display:grid;
+  gap:8px;
+  color:#697484;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.event-details p { margin:0; }
+
+.event-description {
+  border-top:1px solid #eee;
+  margin-top:12px;
+  padding-top:11px;
+  color:#697484;
+  font-size:11px;
+  line-height:1.7;
+  white-space:pre-wrap;
+}
+
+.event-actions {
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+
+.event-actions button {
+  border:0;
+  border-radius:7px;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.edit {
+  background:#e9f2ed;
+  color:var(--green);
+}
+
+.delete {
+  background:#faeded;
+  color:var(--red);
+}
+
+.empty-state {
+  text-align:center;
+  padding:40px 15px;
+  color:var(--muted);
+}
+
+.empty-icon {
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.empty-state strong {
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.empty-state p {
+  font-size:11px;
+  line-height:1.7;
+}
+
+.loading {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer {
+  text-align:center;
+  padding:30px 10px 10px;
+  color:#969ba4;
+  font-size:10px;
+}
+
+[hidden] { display:none !important; }
+
+@media(max-width:900px) {
+  .sidebar { width:205px; }
+  .main { padding:25px 3%; }
+  .content-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:600px) {
+  .layout { display:block; }
+  .sidebar {
+    width:100%;
+    padding:13px 15px;
+    display:block;
+  }
+  .brand { padding:0 4px 12px; }
+  .brand-mark { width:36px; height:36px; }
+  .nav-title,.sidebar-bottom { display:none; }
+  .sidebar nav {
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+    padding-bottom:3px;
+  }
+  .nav-link {
+    flex-shrink:0;
+    padding:9px 11px;
+    font-size:10px;
+    margin:0;
+  }
+  .nav-icon { font-size:13px; width:auto; }
+  .main { padding:20px 14px; }
+  .topbar { margin-bottom:18px; }
+  .hero { padding:25px 21px; border-radius:15px; }
+  .hero h1 { font-size:35px; }
+  .hero p { font-size:11px; }
+  .panel { padding:19px 15px; }
+  .form-row { grid-template-columns:1fr; gap:0; }
+  .event { padding:14px; }
+}
 </style>
 </head>
+
 <body>
+<div class="layout">
 
-<div class="container">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div class="brand-name">
+        GOSPEL CONNECT
+        <span>CHURCH MANAGEMENT</span>
+      </div>
+    </div>
 
-<header>
-  <h1>📅 Gestion des événements</h1>
-  <p>Organisez les programmes de votre église.</p>
-  <a class="back" href="./dashboard.html">← Tableau de bord</a>
-</header>
+    <div class="nav-title">ESPACE ÉGLISE</div>
 
-<div class="card">
-  <h2 id="formTitle">Créer un événement</h2>
+    <nav>
+      <a class="nav-link" href="./dashboard.html">
+        <span class="nav-icon">⌂</span> Tableau de bord
+      </a>
+      <a class="nav-link" href="./profil.html">
+        <span class="nav-icon">◉</span> Mon église
+      </a>
+      <a class="nav-link active" href="./evenements.html">
+        <span class="nav-icon">▦</span> Événements
+      </a>
+      <a class="nav-link" href="./calendrier.html">
+        <span class="nav-icon">▣</span> Calendrier
+      </a>
+      <a class="nav-link" href="./index.html">
+        <span class="nav-icon">✧</span> Studio d'affiches
+      </a>
+    </nav>
 
-  <form id="eventForm">
+    <div class="sidebar-bottom">
+      GOSPEL CONNECT<br>
+      L'organisation de votre église, autrement.
+    </div>
+  </aside>
 
-    <label>Type d'événement</label>
-    <select id="type" required>
-      <option value="">Choisir</option>
-      <option>Culte spécial</option>
-      <option>Veillée de prière</option>
-      <option>Convention</option>
-      <option>Séminaire</option>
-      <option>Conférence</option>
-      <option>Évangélisation</option>
-      <option>Retraite spirituelle</option>
-      <option>Autre</option>
-    </select>
+  <main class="main">
 
-    <label>Thème ou titre</label>
-    <input id="titre" required placeholder="Ex : Une génération consacrée">
+    <div class="topbar">
+      <div class="breadcrumb">
+        Espace église / <strong>Gestion des événements</strong>
+      </div>
+      <div class="top-label">VOTRE ESPACE PRIVÉ</div>
+    </div>
 
-    <label>Date</label>
-    <input id="date" type="date" required>
+    <section class="hero">
+      <small>Organisation & planification</small>
+      <h1>Vos événements,<br>votre vision.</h1>
+      <p>
+        Préparez, organisez et suivez les programmes de votre église
+        depuis un espace unique.
+      </p>
+    </section>
 
-    <label>Heure</label>
-    <input id="heure" type="time">
+    <div class="content-grid">
 
-    <label>Prédicateur ou invité</label>
-    <input id="invite" placeholder="Nom du prédicateur">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="formTitle">Créer un événement</h2>
+            <div class="gold-line"></div>
+          </div>
+          <span>✦</span>
+        </div>
 
-    <label>Lieu</label>
-    <input id="lieu" placeholder="Lieu de l'événement">
+        <form id="eventForm">
 
-    <label>Description et informations complémentaires</label>
-    <textarea id="description"></textarea>
+          <div class="field">
+            <label for="type">TYPE D'ÉVÉNEMENT</label>
+            <select id="type" required>
+              <option value="">Choisir une catégorie</option>
+              <option>Culte spécial</option>
+              <option>Veillée de prière</option>
+              <option>Convention</option>
+              <option>Séminaire</option>
+              <option>Conférence</option>
+              <option>Évangélisation</option>
+              <option>Retraite spirituelle</option>
+              <option>Autre</option>
+            </select>
+          </div>
 
-    <button class="submit" id="saveButton" type="submit">
-      Enregistrer l'événement
-    </button>
+          <div class="field">
+            <label for="titre">THÈME OU TITRE</label>
+            <input id="titre" required
+              placeholder="Ex : Une génération consacrée">
+          </div>
 
-    <button class="cancel" id="cancelButton" type="button" hidden>
-      Annuler la modification
-    </button>
-  </form>
+          <div class="form-row">
+            <div class="field">
+              <label for="date">DATE</label>
+              <input id="date" type="date" required>
+            </div>
 
-  <p id="message"></p>
-</div>
+            <div class="field">
+              <label for="heure">HEURE</label>
+              <input id="heure" type="time">
+            </div>
+          </div>
 
-<div class="card">
-  <h2>Mes événements</h2>
-  <div id="liste">Chargement...</div>
-</div>
+          <div class="field">
+            <label for="invite">PRÉDICATEUR OU INVITÉ</label>
+            <input id="invite" placeholder="Nom du prédicateur">
+          </div>
 
+          <div class="field">
+            <label for="lieu">LIEU</label>
+            <input id="lieu" placeholder="Lieu de l'événement">
+          </div>
+
+          <div class="field">
+            <label for="description">DESCRIPTION ET INFORMATIONS</label>
+            <textarea id="description"
+              placeholder="Ajoutez les informations utiles concernant ce programme..."></textarea>
+          </div>
+
+          <button class="primary-btn" id="saveButton" type="submit">
+            ENREGISTRER L'ÉVÉNEMENT
+          </button>
+
+          <button class="cancel-btn" id="cancelButton"
+            type="button" hidden>
+            Annuler la modification
+          </button>
+
+        </form>
+
+        <p id="message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel events-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Mes événements</h2>
+            <div class="gold-line"></div>
+          </div>
+          <small>PROGRAMMES DE L'ÉGLISE</small>
+        </div>
+
+        <div id="liste">
+          <div class="loading">Chargement des événements...</div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      Gospel Connect · Un espace numérique au service de l'Église.
+    </footer>
+
+  </main>
 </div>
 
 <script type="module">
@@ -153,12 +672,14 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const formulaire = document.getElementById("eventForm");
-const message = document.getElementById("message");
-const liste = document.getElementById("liste");
-const formTitle = document.getElementById("formTitle");
-const saveButton = document.getElementById("saveButton");
-const cancelButton = document.getElementById("cancelButton");
+const $ = id => document.getElementById(id);
+
+const formulaire = $("eventForm");
+const message = $("message");
+const liste = $("liste");
+const formTitle = $("formTitle");
+const saveButton = $("saveButton");
+const cancelButton = $("cancelButton");
 
 let utilisateur = null;
 let evenementEnModification = null;
@@ -174,7 +695,7 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 async function chargerEvenements() {
-  liste.textContent = "Chargement des événements...";
+  liste.innerHTML = '<div class="loading">Chargement des événements...</div>';
 
   try {
     const reference = collection(
@@ -187,32 +708,72 @@ async function chargerEvenements() {
     liste.innerHTML = "";
 
     if (resultat.empty) {
-      liste.textContent = "Aucun événement enregistré pour le moment.";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+
+      const icon = document.createElement("div");
+      icon.className = "empty-icon";
+      icon.textContent = "▣";
+
+      const title = document.createElement("strong");
+      title.textContent = "Aucun événement pour le moment";
+
+      const description = document.createElement("p");
+      description.textContent =
+        "Vos prochains programmes apparaîtront ici après leur enregistrement.";
+
+      empty.append(icon, title, description);
+      liste.appendChild(empty);
       return;
     }
 
     resultat.forEach((element) => {
       const evenement = element.data();
 
-      const bloc = document.createElement("div");
+      const bloc = document.createElement("article");
       bloc.className = "event";
+
+      const top = document.createElement("div");
+      top.className = "event-top";
+
+      const categorie = document.createElement("span");
+      categorie.className = "event-type";
+      categorie.textContent = evenement.type || "Événement";
+
+      top.appendChild(categorie);
 
       const titre = document.createElement("h3");
       titre.textContent = evenement.titre || "";
 
-      const details = document.createElement("p");
-      details.textContent =
-        (evenement.type || "") + " | " + (evenement.date || "") +
-        (evenement.heure ? " à " + evenement.heure : "");
+      const details = document.createElement("div");
+      details.className = "event-details";
+
+      const date = document.createElement("p");
+      date.textContent =
+        "📅 " + formaterDate(evenement.date) +
+        (evenement.heure ? " · " + evenement.heure : "");
 
       const invite = document.createElement("p");
-      invite.textContent = "Invité : " + (evenement.invite || "Non précisé");
+      invite.textContent =
+        "♙ Invité : " + (evenement.invite || "Non précisé");
 
       const lieu = document.createElement("p");
-      lieu.textContent = "Lieu : " + (evenement.lieu || "Non précisé");
+      lieu.textContent =
+        "⌖ Lieu : " + (evenement.lieu || "Non précisé");
 
-      const description = document.createElement("p");
-      description.textContent = evenement.description || "";
+      details.append(date, invite, lieu);
+
+      bloc.append(top, titre, details);
+
+      if (evenement.description) {
+        const description = document.createElement("div");
+        description.className = "event-description";
+        description.textContent = evenement.description;
+        bloc.appendChild(description);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "event-actions";
 
       const boutonModifier = document.createElement("button");
       boutonModifier.className = "edit";
@@ -221,19 +782,21 @@ async function chargerEvenements() {
       boutonModifier.addEventListener("click", () => {
         evenementEnModification = element.id;
 
-        document.getElementById("type").value = evenement.type || "";
-        document.getElementById("titre").value = evenement.titre || "";
-        document.getElementById("date").value = evenement.date || "";
-        document.getElementById("heure").value = evenement.heure || "";
-        document.getElementById("invite").value = evenement.invite || "";
-        document.getElementById("lieu").value = evenement.lieu || "";
-        document.getElementById("description").value = evenement.description || "";
+        $("type").value = evenement.type || "";
+        $("titre").value = evenement.titre || "";
+        $("date").value = evenement.date || "";
+        $("heure").value = evenement.heure || "";
+        $("invite").value = evenement.invite || "";
+        $("lieu").value = evenement.lieu || "";
+        $("description").value = evenement.description || "";
 
         formTitle.textContent = "Modifier l'événement";
-        saveButton.textContent = "Enregistrer les modifications";
+        saveButton.textContent = "ENREGISTRER LES MODIFICATIONS";
         cancelButton.hidden = false;
-        message.textContent = "Modifiez les informations puis enregistrez.";
-        message.style.color = "#176b45";
+
+        message.textContent =
+          "Modifiez les informations puis enregistrez.";
+        message.style.color = "#237653";
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -243,7 +806,11 @@ async function chargerEvenements() {
       boutonSupprimer.textContent = "Supprimer";
 
       boutonSupprimer.addEventListener("click", async () => {
-        if (!confirm("Voulez-vous vraiment supprimer cet événement ?")) return;
+        if (!confirm("Voulez-vous vraiment supprimer cet événement ?")) {
+          return;
+        }
+
+        boutonSupprimer.disabled = true;
 
         try {
           await deleteDoc(doc(
@@ -256,29 +823,41 @@ async function chargerEvenements() {
           }
 
           await chargerEvenements();
+
         } catch (erreur) {
           alert("Impossible de supprimer cet événement : " + erreur.message);
+          boutonSupprimer.disabled = false;
         }
       });
 
-      bloc.append(
-        titre, details, invite, lieu, description,
-        boutonModifier, boutonSupprimer
-      );
+      actions.append(boutonModifier, boutonSupprimer);
+      bloc.appendChild(actions);
 
       liste.appendChild(bloc);
     });
 
   } catch (erreur) {
-    liste.textContent = "Erreur de chargement des événements : " + erreur.message;
+    liste.textContent =
+      "Erreur de chargement des événements : " + erreur.message;
   }
+}
+
+function formaterDate(valeur) {
+  if (!valeur) return "Date non précisée";
+
+  const morceaux = valeur.split("-");
+
+  if (morceaux.length !== 3) return valeur;
+
+  return morceaux[2] + "/" + morceaux[1] + "/" + morceaux[0];
 }
 
 function reinitialiserFormulaire() {
   formulaire.reset();
   evenementEnModification = null;
+
   formTitle.textContent = "Créer un événement";
-  saveButton.textContent = "Enregistrer l'événement";
+  saveButton.textContent = "ENREGISTRER L'ÉVÉNEMENT";
   cancelButton.hidden = true;
   message.textContent = "";
 }
@@ -293,17 +872,18 @@ formulaire.addEventListener("submit", async (event) => {
   if (!utilisateur) return;
 
   const donnees = {
-    type: document.getElementById("type").value,
-    titre: document.getElementById("titre").value.trim(),
-    date: document.getElementById("date").value,
-    heure: document.getElementById("heure").value,
-    invite: document.getElementById("invite").value.trim(),
-    lieu: document.getElementById("lieu").value.trim(),
-    description: document.getElementById("description").value.trim()
+    type: $("type").value,
+    titre: $("titre").value.trim(),
+    date: $("date").value,
+    heure: $("heure").value,
+    invite: $("invite").value.trim(),
+    lieu: $("lieu").value.trim(),
+    description: $("description").value.trim()
   };
 
   try {
     saveButton.disabled = true;
+    saveButton.textContent = "ENREGISTREMENT...";
 
     if (evenementEnModification) {
       await updateDoc(
@@ -317,7 +897,9 @@ formulaire.addEventListener("submit", async (event) => {
         }
       );
 
+      reinitialiserFormulaire();
       message.textContent = "Événement modifié avec succès !";
+
     } else {
       await addDoc(
         collection(db, "churches", utilisateur.uid, "evenements"),
@@ -327,21 +909,19 @@ formulaire.addEventListener("submit", async (event) => {
         }
       );
 
+      reinitialiserFormulaire();
       message.textContent = "Événement enregistré avec succès !";
     }
 
-    message.style.color = "green";
-    reinitialiserFormulaire();
+    message.style.color = "#237653";
     await chargerEvenements();
 
   } catch (erreur) {
     message.textContent = "Erreur : " + erreur.message;
-    message.style.color = "red";
+    message.style.color = "#b43b42";
+
   } finally {
     saveButton.disabled = false;
-  }
-});
-</script>
 
-</body>
-</html>
+    if (!evenementEnModification) {
+      saveButton.textContent 
