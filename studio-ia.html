@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c30">
+  <title>Studio IA Premium | Gospel Connect</title>
+  <link rel="stylesheet" href="studio-ia.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="back">← Tableau de bord</a>
+    <div class="brand">GOSPEL <span>CONNECT</span></div>
+    <div class="premium">STUDIO IA PREMIUM</div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <span class="eyebrow">CRÉATION GRAPHIQUE INTELLIGENTE</span>
+      <h1>Donnez vie à vos <span>événements.</span></h1>
+      <p>
+        Préparez des affiches d'église avec une direction artistique
+        professionnelle, pensée pour votre vision.
+      </p>
+    </section>
+
+    <section class="studio">
+
+      <div class="section-heading">
+        <span>01 — VOTRE PROJET</span>
+        <h2>Présentez votre événement</h2>
+        <p>Les informations serviront à préparer votre création.</p>
+      </div>
+
+      <form id="studioForm">
+
+        <label for="eventType">Type d'événement</label>
+        <select id="eventType" required>
+          <option value="">Choisir un événement</option>
+          <option>Culte spécial</option>
+          <option>Veillée de prière</option>
+          <option>Conférence</option>
+          <option>Séminaire</option>
+          <option>Concert gospel</option>
+          <option>Campagne d'évangélisation</option>
+          <option>Convention</option>
+          <option>Jeûne et prière</option>
+          <option>Autre événement</option>
+        </select>
+
+        <label for="eventTitle">Thème ou titre de l'événement</label>
+        <input id="eventTitle" type="text"
+          placeholder="Ex. : Le réveil spirituel" required>
+
+        <label for="churchName">Nom de l'église</label>
+        <input id="churchName" type="text"
+          placeholder="Nom de votre assemblée" required>
+
+        <div class="two-columns">
+          <div>
+            <label for="eventDate">Date</label>
+            <input id="eventDate" type="date">
+          </div>
+          <div>
+            <label for="eventTime">Heure</label>
+            <input id="eventTime" type="time">
+          </div>
+        </div>
+
+        <label for="eventPlace">Lieu</label>
+        <input id="eventPlace" type="text"
+          placeholder="Adresse ou lieu de rencontre">
+
+        <label for="speaker">Orateur ou invité</label>
+        <input id="speaker" type="text"
+          placeholder="Nom de l'intervenant">
+
+        <label for="artDirection">Ambiance graphique souhaitée</label>
+        <select id="artDirection">
+          <option value="inspirante et lumineuse">Inspirante et lumineuse</option>
+          <option value="royale et élégante">Royale et élégante</option>
+          <option value="puissante et spectaculaire">Puissante et spectaculaire</option>
+          <option value="sobre et moderne">Sobre et moderne</option>
+          <option value="spirituelle et contemplative">Spirituelle et contemplative</option>
+        </select>
+
+        <label for="instructions">Autres précisions</label>
+        <textarea id="instructions" rows="4"
+          placeholder="Décrivez les éléments que vous souhaitez voir sur l'affiche..."></textarea>
+
+        <button type="submit" class="generate">
+          Préparer ma création IA →
+        </button>
+
+      </form>
+    </section>
+
+    <section class="preview">
+      <span class="eyebrow">02 — ESPACE DE CRÉATION</span>
+      <h2>Votre future affiche</h2>
+      <div class="preview-area">
+        <div class="preview-icon">✦</div>
+        <h3>Votre création apparaîtra ici</h3>
+        <p>Commencez par renseigner les informations de votre événement.</p>
+      </div>
+      <div id="result"></div>
+    </section>
+
+  </main>
+
+  <script src="studio-ia.js"></script>
+</body>
+</html>
