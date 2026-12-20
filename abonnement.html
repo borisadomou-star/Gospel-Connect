@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Abonnement | Gospel Connect</title>
+  <link rel="stylesheet" href="abonnement.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="back-link">← Tableau de bord</a>
+    <div class="brand">GOSPEL CONNECT</div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <span class="eyebrow">ESPACE ÉGLISE</span>
+      <h1>Votre abonnement</h1>
+      <p>
+        Choisissez la formule adaptée aux besoins de votre église
+        et profitez pleinement du Studio IA.
+      </p>
+    </section>
+
+    <section class="current-subscription">
+      <div>
+        <span class="section-label">VOTRE FORMULE ACTUELLE</span>
+        <h2 id="currentPlan">Aucun abonnement actif</h2>
+        <p id="subscriptionStatus">
+          Vous n'avez pas encore souscrit à une formule.
+        </p>
+      </div>
+      <span class="status" id="statusBadge">Non abonné</span>
+    </section>
+
+    <section class="plans-section">
+      <div class="section-heading">
+        <span class="eyebrow">NOS FORMULES</span>
+        <h2>Choisissez votre abonnement</h2>
+        <p>Des créations professionnelles pour accompagner vos activités.</p>
+      </div>
+
+      <div class="plans">
+
+        <article class="plan-card">
+          <span class="plan-name">ESSENTIEL</span>
+          <h3>1 500 <small>FCFA / mois</small></h3>
+          <p class="plan-description">Pour les petites églises et les besoins réguliers.</p>
+          <ul>
+            <li>8 créations IA par mois</li>
+            <li>Affiches d'événements</li>
+            <li>Visuels personnalisés</li>
+            <li>Qualité professionnelle</li>
+          </ul>
+          <button type="button" class="plan-button"
+            onclick="choosePlan('Essentiel')">
+            Choisir cette formule
+          </button>
+        </article>
+
+        <article class="plan-card featured">
+          <span class="recommended">RECOMMANDÉ</span>
+          <span class="plan-name">PROFESSIONNEL</span>
+          <h3>3 000 <small>FCFA / mois</small></h3>
+          <p class="plan-description">Pour les églises qui communiquent régulièrement.</p>
+          <ul>
+            <li>25 créations IA par mois</li>
+            <li>Affiches d'événements</li>
+            <li>Visuels personnalisés</li>
+            <li>Qualité premium</li>
+          </ul>
+          <button type="button" class="plan-button"
+            onclick="choosePlan('Professionnel')">
+            Choisir cette formule
+          </button>
+        </article>
+
+        <article class="plan-card">
+          <span class="plan-name">PREMIUM</span>
+          <h3>5 000 <small>FCFA / mois</small></h3>
+          <p class="plan-description">Pour une communication intensive et complète.</p>
+          <ul>
+            <li>50 créations IA par mois</li>
+            <li>Affiches d'événements</li>
+            <li>Visuels personnalisés</li>
+            <li>Qualité premium</li>
+          </ul>
+          <button type="button" class="plan-button"
+            onclick="choosePlan('Premium')">
+            Choisir cette formule
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Information importante</strong>
+      <p>
+        Les abonnements et les paiements ne sont pas encore activés.
+        Le choix d'une formule ne déclenche aucun paiement et ne donne
+        pas encore accès aux générations IA.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    function choosePlan(plan) {
+      alert(
+        "Vous avez choisi la formule " + plan +
+        ". Le système de souscription sera bientôt disponible."
+      );
+    }
+  </script>
+
+</body>
+</html>
