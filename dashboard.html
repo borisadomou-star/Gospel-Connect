@@ -788,6 +788,30 @@ const nomEglise = document.getElementById("nomEglise");
 const modules = document.getElementById("modules");
 const boutonDeconnexion = document.getElementById("deconnexion");
 
+// Déconnexion Firebase
+boutonDeconnexion.addEventListener("click", async () => {
+  if (boutonDeconnexion.disabled) return;
+
+  boutonDeconnexion.disabled = true;
+  boutonDeconnexion.textContent = "Déconnexion en cours...";
+
+  try {
+    await signOut(auth);
+    window.location.replace("./connexion.html");
+
+  } catch (erreur) {
+    console.error("Erreur de déconnexion :", erreur);
+
+    message.classList.remove("hidden");
+    message.textContent =
+      "La déconnexion a échoué. Vérifiez votre connexion et réessayez.";
+
+    boutonDeconnexion.disabled = false;
+    boutonDeconnexion.textContent = "↪ Se déconnecter";
+  }
+});
+
+// Vérification de la session et chargement de l'église
 onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
@@ -814,25 +838,9 @@ onAuthStateChanged(auth, async (user) => {
 
   } catch (erreur) {
     console.error("Erreur de chargement :", erreur);
+
     message.textContent =
       "Impossible de charger votre espace. Vérifiez votre connexion.";
-  }
-});
-
-boutonDeconnexion.addEventListener("click", async () => {
-
-  boutonDeconnexion.disabled = true;
-  boutonDeconnexion.textContent = "Déconnexion en cours...";
-
-  try {
-    await signOut(auth);
-    window.location.replace("./connexion.html");
-
-  } catch (erreur) {
-    console.error("Erreur de déconnexion :", erreur);
-    message.textContent = "Erreur lors de la déconnexion.";
-    boutonDeconnexion.disabled = false;
-    boutonDeconnexion.textContent = "↪ Se déconnecter";
   }
 });
 </script>
